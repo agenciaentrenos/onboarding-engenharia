@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-view="padrao">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entre Nós • Guia de Engenharia</title>
+
+  <!-- Google Fonts: Fraunces (Editorial), Plus Jakarta Sans (UI/Leitura), JetBrains Mono (Técnico) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 via CDN mapeado para variáveis CSS dinâmicas -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: 'var(--bg-paper)',
+            surface: 'var(--bg-surface)',
+            borderSoft: 'var(--border-soft)',
+            ink: 'var(--text-ink)',
+            muted: 'var(--text-muted)',
+            terracotta: 'var(--accent-terracotta)',
+            terracottaDark: 'var(--accent-terracotta-dark)',
+            amberSoft: 'var(--bg-amber-soft)',
+            sage: 'var(--accent-sage)',
+            sageLight: 'var(--bg-sage-light)',
+            heroBg: 'var(--bg-hero)',
+            heroText: 'var(--text-hero)',
+            heroMuted: 'var(--text-hero-muted)',
+            videoBg: 'var(--bg-video-badge)',
+            videoText: 'var(--text-video-badge)',
+          },
+          fontFamily: {
+            serif: ['var(--font-heading)'],
+            sans: ['var(--font-body)'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       PALETAS DINÂMICAS: 4 COMBINAÇÕES (Claro/Escuro x Padrão/Foco)
+       ===================================================================== */
+
+    /* 1. Claro + Padrão (Editorial Entre Nós) */
+    :root,
+    html[data-theme="light"][data-view="padrao"] {
+      --bg-paper: #F7F5F0;
+      --bg-surface: #FFFFFF;
+      --border-soft: #E5E0D8;
+      --text-ink: #1C1917;
+      --text-muted: #57534E;
+      --accent-terracotta: #C25E2E;
+      --accent-terracotta-dark: #A14A20;
+      --bg-amber-soft: #FBF1EA;
+      --accent-sage: #2E6F5E;
+      --bg-sage-light: #ECF4F1;
+      --bg-hero: #1C1917;
+      --text-hero: #F7F5F0;
+      --text-hero-muted: #D6D3CD;
+      --bg-video-badge: #FEF2F2;
+      --text-video-badge: #B91C1C;
+      --font-heading: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* 2. Claro + Foco (Papel creme suave sem brilho branco puro) */
+    html[data-theme="light"][data-view="foco"] {
+      --bg-paper: #F4F1EA;
+      --bg-surface: #FAF8F4;
+      --border-soft: #E2DDD3;
+      --text-ink: #2A2825;
+      --text-muted: #5C5852;
+      --accent-terracotta: #9E5A3C;
+      --accent-terracotta-dark: #85492F;
+      --bg-amber-soft: #F3ECE5;
+      --accent-sage: #3D695D;
+      --bg-sage-light: #EAF0ED;
+      --bg-hero: #2B2A27;
+      --text-hero: #F4F1EA;
+      --text-hero-muted: #CFCBC2;
+      --bg-video-badge: #F4EAE8;
+      --text-video-badge: #8C3B32;
+      --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* 3. Escuro + Padrão (Carvão quente sofisticado) */
+    html[data-theme="dark"][data-view="padrao"] {
+      --bg-paper: #141312;
+      --bg-surface: #1E1C1A;
+      --border-soft: #312E2B;
+      --text-ink: #F2EFE9;
+      --text-muted: #B0AAA0;
+      --accent-terracotta: #E07A4B;
+      --accent-terracotta-dark: #C96638;
+      --bg-amber-soft: #2A201B;
+      --accent-sage: #4FA38D;
+      --bg-sage-light: #1A2925;
+      --bg-hero: #24211E;
+      --text-hero: #F2EFE9;
+      --text-hero-muted: #C2BCB2;
+      --bg-video-badge: #2C1D1D;
+      --text-video-badge: #F08A8A;
+      --font-heading: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* 4. Escuro + Foco (Cinza fosco confortável, contraste reduzido) */
+    html[data-theme="dark"][data-view="foco"] {
+      --bg-paper: #1A1B1E;
+      --bg-surface: #222428;
+      --border-soft: #32353B;
+      --text-ink: #DEDCD6;
+      --text-muted: #A3A6AD;
+      --accent-terracotta: #C77C5B;
+      --accent-terracotta-dark: #B06A4B;
+      --bg-amber-soft: #292522;
+      --accent-sage: #5D9486;
+      --bg-sage-light: #202B29;
+      --bg-hero: #25272C;
+      --text-hero: #DEDCD6;
+      --text-hero-muted: #B2B5BC;
+      --bg-video-badge: #2D2526;
+      --text-video-badge: #D6948E;
+      --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Base */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Oculta scrollbar horizontal das abas no mobile mantendo rolagem fluida */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* =====================================================================
+       REGRAS ESPECÍFICAS DO MODO FOCO (CONFORTO VISUAL E COGNITIVO)
+       ===================================================================== */
+    html[data-view="foco"] {
+      scroll-behavior: auto;
+      font-size: 17px;
+    }
+
+    html[data-view="foco"] *,
+    html[data-view="foco"] *::before,
+    html[data-view="foco"] *::after {
+      transition: none !important;
+      animation: none !important;
+      font-style: normal !important;
+    }
+
+    html[data-view="foco"] body {
+      line-height: 1.75;
+      letter-spacing: 0.015em;
+    }
+
+    html[data-view="foco"] .shadow-sm,
+    html[data-view="foco"] .shadow-lg,
+    html[data-view="foco"] .shadow-xl {
+      box-shadow: none !important;
+    }
+
+    html[data-view="foco"] .focus-reading-container {
+      max-width: 48rem; /* max-w-3xl */
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    html[data-view="foco"] .focus-hide-decorative {
+      display: none !important;
+    }
+
+    html[data-view="foco"] p,
+    html[data-view="foco"] li {
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- CABEÇALHO FIXO + BARRA DE ABAS + PROGRESSO CONTÍNUO       -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-borderSoft shadow-sm">
+    <!-- Linha Superior: Marca + Preferências de Visualização + Ações -->
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between gap-2">
+      <!-- Marca Entre Nós -->
+      <button
+        type="button"
+        id="brand-home-btn"
+        class="flex items-center gap-2.5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-xl"
+        title="Voltar para Visão Geral"
+      >
+        <div class="w-9 h-9 rounded-xl bg-heroBg text-heroText flex items-center justify-center font-serif font-bold text-base shadow-sm shrink-0">
+          EN
+        </div>
+        <div class="min-w-0">
+          <div class="font-serif font-bold text-base sm:text-lg leading-tight tracking-tight text-ink truncate">Entre Nós</div>
+          <div class="text-[11px] text-muted font-medium hidden sm:block">Guia de Engenharia</div>
+        </div>
+      </button>
+
+      <!-- Controles da Direita: Visualização (Padrão/Foco) + Tema (Claro/Escuro) + Nuvem + Progresso + Relatório -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Seletor de Visualização: Padrão | Foco -->
+        <div class="inline-flex items-center bg-surface border border-borderSoft rounded-full p-0.5 shadow-sm" role="group" aria-label="Modo de visualização">
+          <button
+            type="button"
+            id="btn-view-padrao"
+            class="px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors"
+            aria-pressed="true"
+          >
+            Padrão
+          </button>
+          <button
+            type="button"
+            id="btn-view-foco"
+            class="px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors"
+            aria-pressed="false"
+          >
+            Foco
+          </button>
+        </div>
+
+        <!-- Botão de Tema: Claro / Escuro -->
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-surface hover:bg-paper border border-borderSoft px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-ink transition-colors cursor-pointer shadow-sm"
+          title="Alternar tema claro e escuro"
+          aria-label="Alternar tema claro e escuro"
+        >
+          <!-- Ícone Sol (visível no tema escuro para voltar ao claro) -->
+          <svg id="icon-sun" class="w-3.5 h-3.5 hidden shrink-0 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Ícone Lua (visível no tema claro para ir ao escuro) -->
+          <svg id="icon-moon" class="w-3.5 h-3.5 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <span id="theme-label">Escuro</span>
+        </button>
+
+        <!-- Botão de Status da Nuvem -->
+        <button
+          id="sync-status-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-surface hover:bg-paper border border-borderSoft px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-medium text-ink transition-colors cursor-pointer shadow-sm"
+          title="Configurar ou sincronizar progresso na nuvem"
+        >
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <span id="sync-status-text" class="truncate max-w-[92px] sm:max-w-none">Local</span>
+        </button>
+
+        <!-- Badge de Progresso (sempre visível no mobile e desktop) -->
+        <div class="inline-flex items-center gap-1.5 bg-surface border border-borderSoft px-2.5 py-1.5 rounded-full shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-sage shrink-0"></span>
+          <span id="header-progress-pct" class="font-mono text-[11px] sm:text-xs font-semibold text-ink">0%</span>
+        </div>
+
+        <!-- Botão Relatório WhatsApp -->
+        <button
+          id="btn-copy-whatsapp"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+          title="Copiar relatório formatado para WhatsApp"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+          </svg>
+          <span>Relatório</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Abas Fixa logo abaixo do cabeçalho -->
+    <nav aria-label="Seções do Guia" class="border-t border-borderSoft bg-surface relative">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div role="tablist" class="flex gap-2 overflow-x-auto no-scrollbar py-2.5 pr-10 sm:pr-0">
+          <button
+            type="button"
+            role="tab"
+            data-tab="visao-geral"
+            aria-selected="true"
+            class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border"
+          >
+            1. Visão Geral &amp; Processo
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-tab="arsenal"
+            aria-selected="false"
+            class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border"
+          >
+            2. Arsenal de Ferramentas
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-tab="trilha"
+            aria-selected="false"
+            class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border"
+          >
+            3. Trilha de Estudos
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-tab="missoes"
+            aria-selected="false"
+            class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border"
+          >
+            4. Laboratório de Missões
+          </button>
+        </div>
+      </div>
+      <!-- Fade sutil indicando rolagem horizontal no mobile -->
+      <div class="focus-hide-decorative pointer-events-none sm:hidden absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-surface via-surface/85 to-transparent"></div>
+    </nav>
+
+    <!-- Barra fina contínua de progresso -->
+    <div class="w-full h-1 bg-borderSoft">
+      <div id="header-progress-bar" class="h-full bg-terracotta transition-all duration-500 ease-out" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- CONTEÚDO PRINCIPAL                                        -->
+  <!-- ========================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ======================================================= -->
+    <!-- ABA 1: VISÃO GERAL & PROCESSO                           -->
+    <!-- ======================================================= -->
+    <section id="tab-visao-geral" class="tab-panel focus-reading-container space-y-6 sm:space-y-8">
+      <!-- Banner Editorial de Boas-Vindas -->
+      <div class="bg-heroBg text-heroText rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm border border-borderSoft/20 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="focus-hide-decorative inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-terracotta font-mono text-xs font-medium">
+              <span>Onboarding de Engenharia • Unigran → Entre Nós</span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-4xl leading-tight font-bold tracking-tight">
+              Bem-vindo à Engenharia da Entre Nós, Matheus.
+            </h1>
+            <p class="text-heroMuted text-sm sm:text-base leading-relaxed">
+              Você já traz a base sólida de <strong class="text-heroText">Engenharia de Software</strong>. Aqui na <strong class="text-heroText">Entre Nós – Soluções com Sentido</strong>, nosso foco é unir essa base ao desenvolvimento ágil com IA para transformar protótipos rápidos em produtos reais, seguros e vendáveis.
+            </p>
+
+            <!-- 3 Objetivos Centrais -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1">
+                <div class="font-mono text-terracotta font-semibold">01 • Antigravity</div>
+                <div class="text-heroMuted">Orquestrar agentes com rigor de engenharia e revisão de diffs.</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1">
+                <div class="font-mono text-terracotta font-semibold">02 • Hardening &amp; LGPD</div>
+                <div class="text-heroMuted">Blindar APIs, webhooks, chaves e dados dos clientes.</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1">
+                <div class="font-mono text-terracotta font-semibold">03 • Productização</div>
+                <div class="text-heroMuted">Evoluir protótipos da Sukha em sistemas estáveis e replicáveis.</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button
+                type="button"
+                id="btn-cta-trilha"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+              >
+                Começar Trilha de Estudos
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="btn-cta-cloud"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-heroText border border-white/15 text-sm font-medium transition-colors cursor-pointer"
+              >
+                Conectar Nuvem (PC + Celular)
+              </button>
+            </div>
+          </div>
+
+          <!-- Painel de Progresso no Banner -->
+          <div class="lg:col-span-4 bg-white/5 border border-white/10 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-heroMuted">Seu Avanço</span>
+              <span id="hero-progress-pct" class="font-serif text-2xl font-bold text-heroText">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+              <div id="hero-progress-bar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="space-y-1.5 text-xs font-mono text-heroMuted">
+              <div class="flex justify-between">
+                <span>Trilha de Estudos</span>
+                <span id="hero-topics-count">0/15</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Missões Práticas</span>
+                <span id="hero-missions-count">0/12</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Processo Interno: Fluxo de Trabalho em 4 Etapas -->
+      <div class="bg-surface border border-borderSoft rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">Processo Interno</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Fluxo de Trabalho em 4 Etapas</h2>
+          </div>
+          <p class="text-xs font-mono text-muted">Toque em cada etapa para ver responsabilidades e entregáveis</p>
+        </div>
+
+        <!-- Grid 2x2 no Mobile / 4 Colunas no Desktop -->
+        <div id="workflow-steps" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <!-- Painel de Detalhes da Etapa Ativa -->
+        <div id="workflow-detail" class="bg-paper border border-borderSoft rounded-2xl p-5 sm:p-6"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- ABA 2: ARSENAL DE FERRAMENTAS                           -->
+    <!-- ======================================================= -->
+    <section id="tab-arsenal" class="tab-panel focus-reading-container hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">Stack da Agência</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Arsenal de Ferramentas</h2>
+          <p class="text-sm text-muted mt-1">As 6 ferramentas centrais da Entre Nós — com explicação simples, papel na operação e vídeos de referência.</p>
+        </div>
+        <!-- Filtros de Categoria -->
+        <div id="tool-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- ABA 3: TRILHA DE ESTUDOS (5 MÓDULOS, 15 TÓPICOS)        -->
+    <!-- ======================================================= -->
+    <section id="tab-trilha" class="tab-panel focus-reading-container hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">5 Módulos • 15 Tópicos</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Trilha de Estudos</h2>
+          <p class="text-sm text-muted mt-1">Do zero em IA até a engenharia agêntica, segurança e stack real da agência — com metáforas e vídeos no YouTube.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-expand-all"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-surface hover:bg-paper border border-borderSoft text-xs font-semibold text-ink transition-colors cursor-pointer"
+          >
+            Expandir todos
+          </button>
+          <button
+            id="btn-collapse-all"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-surface hover:bg-paper border border-borderSoft text-xs font-semibold text-muted hover:text-ink transition-colors cursor-pointer"
+          >
+            Recolher todos
+          </button>
+        </div>
+      </div>
+
+      <div id="modules-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- ABA 4: LABORATÓRIO DE MISSÕES PRÁTICAS                  -->
+    <!-- ======================================================= -->
+    <section id="tab-missoes" class="tab-panel focus-reading-container hidden space-y-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">Mão na Massa</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Laboratório de Missões Práticas</h2>
+        <p class="text-sm text-muted mt-1">3 desafios práticos baseados na operação real da Entre Nós. Cada tarefa marcada entra no progresso geral e sincroniza na nuvem.</p>
+      </div>
+
+      <div id="missions-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- RODAPÉ                                                    -->
+  <!-- ========================================================= -->
+  <footer class="border-t border-borderSoft bg-surface mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="font-serif font-bold text-ink">Entre Nós – Soluções com Sentido</span>
+        <span>•</span>
+        <span>Guia de Engenharia &amp; Onboarding</span>
+      </div>
+      <button
+        id="btn-reset-footer"
+        type="button"
+        class="text-xs font-mono text-muted hover:text-red-500 underline underline-offset-2 transition-colors cursor-pointer"
+      >
+        Zerar progresso local
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: CONEXÃO COM A NUVEM (GOOGLE APPS SCRIPT + PIN)     -->
+  <!-- ========================================================= -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="bg-surface border border-borderSoft rounded-3xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold">Google Sheets • Nuvem</span>
+          <h3 id="sync-modal-title" class="font-serif text-xl font-bold text-ink">Sincronização Automática</h3>
+        </div>
+        <button id="btn-sync-close-x" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-paper cursor-pointer" aria-label="Fechar modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-muted leading-relaxed">
+        Digite a <strong class="text-ink">Chave/PIN de acesso</strong> combinada com a Sukha para salvar seu progresso automaticamente na planilha da Entre Nós e estudar sincronizado no PC e no celular.
+      </p>
+
+      <div class="space-y-2">
+        <label for="sync-user-input" class="block font-mono text-xs text-ink font-semibold">Nome / Identificação do Usuário (opcional)</label>
+        <input
+          id="sync-user-input"
+          type="text"
+          placeholder="Ex.: Matheus (ou outro membro da equipe)"
+          autocomplete="off"
+          class="w-full rounded-xl border border-borderSoft bg-paper focus:bg-surface focus:border-terracotta focus:outline-none px-3.5 py-2 text-sm text-ink"
+        />
+        <label for="sync-pin-input" class="block font-mono text-xs text-ink font-semibold pt-1">Chave / PIN de Acesso</label>
+        <div class="relative">
+          <input
+            id="sync-pin-input"
+            type="password"
+            placeholder="Digite o PIN..."
+            autocomplete="off"
+            class="w-full rounded-xl border border-borderSoft bg-paper focus:bg-surface focus:border-terracotta focus:outline-none pl-3.5 pr-11 py-2.5 text-sm text-ink"
+          />
+          <button
+            id="btn-toggle-pin-visibility"
+            type="button"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-muted hover:text-ink cursor-pointer"
+            title="Mostrar ou ocultar PIN"
+            aria-label="Mostrar ou ocultar PIN"
+          >
+            <svg id="icon-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+            <svg id="icon-eye-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Feedback de erro ou sucesso -->
+        <p id="sync-modal-feedback" class="text-xs hidden"></p>
+
+        <!-- Data/hora da última sincronização -->
+        <div id="sync-last-updated-box" class="hidden bg-sageLight border border-sage/30 rounded-xl px-3 py-2 text-xs text-sage font-mono">
+          Última sincronização: <span id="sync-last-updated-text" class="font-semibold">—</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-1">
+        <button
+          id="btn-sync-connect"
+          type="button"
+          class="w-full px-4 py-2.5 rounded-xl bg-sage hover:opacity-90 text-white text-sm font-semibold transition-opacity cursor-pointer shadow-sm"
+        >
+          Conectar e Sincronizar
+        </button>
+
+        <div id="sync-connected-actions" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-borderSoft">
+          <button
+            id="btn-sync-now"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-paper hover:bg-borderSoft/50 border border-borderSoft text-xs font-semibold text-ink cursor-pointer"
+          >
+            Sincronizar agora
+          </button>
+          <button
+            id="btn-sync-disconnect"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-medium text-muted hover:text-red-500 underline underline-offset-2 cursor-pointer"
+          >
+            Desconectar aparelho
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: CONFIRMAÇÃO DE RESET                               -->
+  <!-- ========================================================= -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-surface border border-borderSoft rounded-3xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-videoBg text-videoText flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="reset-modal-title" class="font-serif text-lg font-bold text-ink">Zerar progresso local?</h3>
+          <p class="text-xs text-muted mt-1 leading-relaxed">
+            Isso limpa todos os tópicos marcados, missões e anotações neste aparelho (e sincroniza o estado zerado se estiver conectado à nuvem).
+          </p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 rounded-xl border border-borderSoft text-sm font-medium text-muted hover:bg-paper cursor-pointer">
+          Cancelar
+        </button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold cursor-pointer">
+          Sim, zerar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TOAST DE FEEDBACK                                         -->
+  <!-- ========================================================= -->
+  <div id="toast" class="fixed bottom-5 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-heroBg text-heroText border border-borderSoft/30 px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+    <span class="w-2.5 h-2.5 rounded-full bg-sage shrink-0"></span>
+    <span id="toast-message">Ação concluída!</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LÓGICA & DADOS DA APLICAÇÃO                               -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * URL oficial do Google Apps Script Web App (/exec) da Entre Nós.
+     */
+    const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbz0ppSeMUPU8yvwkRaDMB8A2YVi4G-NoB5YIdNiPFPi9vJ5lHBtCPsoGDM37TiP5bLiLw/exec';
+
+    const STORAGE_KEY = 'entrenos_eng_guide_prod_v2';
+    const PIN_STORAGE_KEY = 'entrenos_eng_pin_prod_v1';
+    const USER_LABEL_STORAGE_KEY = 'entrenos_eng_user_label_v1';
+    const UPDATED_AT_KEY = 'entrenos_eng_updated_at_v1';
+    const THEME_STORAGE_KEY = 'entrenos_eng_theme_v1';
+    const VIEW_STORAGE_KEY = 'entrenos_eng_view_v1';
+
+    /**
+     * Wrapper seguro para localStorage com fallback em memória.
+     * Evita falhas em WebViews móveis ou iframes restritos.
+     */
+    const memoryFallback = {};
+    const safeStorage = {
+      get: function (key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+        }
+      },
+      set: function (key, value) {
+        memoryFallback[key] = value;
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Mantém fallback em memória
+        }
+      },
+      remove: function (key) {
+        delete memoryFallback[key];
+        try {
+          window.localStorage.removeItem(key);
+        } catch (err) {
+          // Mantém fallback em memória
+        }
+      }
+    };
+
+    /**
+     * DADOS: Fluxo de Trabalho em 4 Etapas (Aba 1)
+     */
+    const WORKFLOW_STEPS = [
+      {
+        id: 'step-1',
+        number: '01',
+        shortTitle: 'Descoberta & Protótipo',
+        title: '01. Descoberta & Protótipo',
+        badge: 'Produto & Validação',
+        metaphor: 'Imagine montar uma barraquinha de limonada antes de construir uma fábrica. Primeiro testamos se o cliente gosta do sabor e do formato no celular, sem gastar semanas em código pesado.',
+        sukhaResponsibilities: [
+          'Escutar a dor real do negócio local (salão, clínica, imobiliária, pousada).',
+          'Criar o protótipo inicial navegável (HTML/Tailwind, Sheets ou rascunho no n8n).',
+          'Validar a proposta de valor e o fluxo de telas com o cliente.'
+        ],
+        matheusResponsibilities: [
+          'Participar da passagem de bastão entendendo as regras de negócio e dados coletados.',
+          'Apontar rapidamente riscos técnicos, gargalos ou integrações necessárias.',
+          'Alinhar o que entra na versão 1 (MVP) para entregar valor rápido.'
+        ],
+        deliverables: [
+          'Protótipo funcional aprovado visualmente.',
+          'Lista objetiva de regras de negócio e dados coletados.',
+          'Briefing claro para a entrada da Engenharia.'
+        ]
+      },
+      {
+        id: 'step-2',
+        number: '02',
+        shortTitle: 'Engenharia & Antigravity',
+        title: '02. Engenharia & Antigravity',
+        badge: 'Construção Agêntica',
+        metaphor: 'Você vira o mestre de obras com a planta na mão: usa os agentes do Google Antigravity para levantar as paredes rápido, mas confere com o nível cada linha de código (diff) para garantir estrutura firme.',
+        sukhaResponsibilities: [
+          'Tirar dúvidas de produto, textos e experiência do usuário durante a construção.',
+          'Testar as pré-entregas no celular para validar clareza e fluidez.'
+        ],
+        matheusResponsibilities: [
+          'Estruturar o repositório no GitHub e configurar regras do projeto no Antigravity.',
+          'Refatorar o protótipo em código limpo, modular e responsivo.',
+          'Conectar integrações reais (Apps Script, n8n, APIs) com tratamento de erros.'
+        ],
+        deliverables: [
+          'Código organizado, comentado e revisado via diffs.',
+          'Fluxos de backend e automações testados ponta a ponta.',
+          'README claro com instruções de uso e manutenção.'
+        ]
+      },
+      {
+        id: 'step-3',
+        number: '03',
+        shortTitle: 'Blindagem & LGPD',
+        title: '03. Blindagem & LGPD',
+        badge: 'Hardening & Segurança',
+        metaphor: 'Antes de abrir a loja para o público, você tranca o cofre nos fundos (chaves de API fora do HTML), coloca fechadura na porta (autenticação) e garante que os dados dos clientes fiquem protegidos.',
+        sukhaResponsibilities: [
+          'Revisar avisos de privacidade e finalidade dos dados exibidos ao cliente final.',
+          'Aprovar acessos e permissões das contas Google/n8n envolvidas.'
+        ],
+        matheusResponsibilities: [
+          'Auditar código gerado por IA contra XSS, injeção e exposição de credenciais.',
+          'Garantir zero API Keys no front-end (mover para PropertiesService/.env).',
+          'Aplicar boas práticas da LGPD: minimização de dados e controle de acesso.'
+        ],
+        deliverables: [
+          'Checklist de segurança (OWASP + LGPD) 100% aprovado.',
+          'Webhooks autenticados e validação de dados no backend.',
+          'Aplicação testada em cenários de erro e no celular.'
+        ]
+      },
+      {
+        id: 'step-4',
+        number: '04',
+        shortTitle: 'Deploy & Produto',
+        title: '04. Deploy & Produto',
+        badge: 'Entrega & Escala',
+        metaphor: 'Com a casa pronta e segura, entregamos as chaves ao cliente — e já guardamos a planta como molde para conseguir vender a mesma solução para outros negócios parecidos.',
+        sukhaResponsibilities: [
+          'Apresentar a entrega final ao cliente e acompanhar a adoção nos primeiros dias.',
+          'Identificar oportunidades comerciais para transformar a solução em produto replicável.'
+        ],
+        matheusResponsibilities: [
+          'Publicar no GitHub Pages / ambiente de produção com domínio limpo.',
+          'Monitorar logs iniciais e garantir estabilidade após o go-live.',
+          'Documentar o projeto para facilitar replicação em novos clientes.'
+        ],
+        deliverables: [
+          'Produto no ar, rápido no 4G e pronto para uso diário.',
+          'Cliente treinado e satisfeito.',
+          'Base documentada para replicar em novos negócios.'
+        ]
+      }
+    ];
+
+    /**
+     * DADOS: Arsenal de Ferramentas (Aba 2)
+     */
+    const TOOLS = [
+      {
+        id: 'tool-antigravity',
+        name: 'Google Antigravity',
+        category: 'IA & Agentes',
+        badge: 'IDE Agêntica',
+        role: 'Nosso ambiente principal para orquestrar agentes de IA que editam arquivos, rodam testes e aceleram refatorações sob a sua supervisão.',
+        metaphor: 'Como ter uma equipe de estagiários super rápidos dentro do seu editor: você define as regras e aprova cada mudança.',
+        videos: [
+          { title: 'Learn the basics of Google Antigravity', channel: 'Google Antigravity', url: 'https://www.youtube.com/watch?v=nTOVIGsqCuY' },
+          { title: 'Como usar o AntiGravity melhor que 99% das pessoas', channel: 'Enzo Barbatto', url: 'https://www.youtube.com/watch?v=DIqLI5Vgacc' }
+        ]
+      },
+      {
+        id: 'tool-apps-script',
+        name: 'Google Apps Script + Sheets',
+        category: 'Automação & Backend',
+        badge: 'Backend Custo Zero',
+        role: 'Nosso backend ágil para formulários, pré-agendamentos e painéis leves onde o cliente já sabe usar planilhas.',
+        metaphor: 'A planilha é o caderno organizado e o Apps Script é o garçom robô que anota e busca pedidos sem bagunçar as linhas.',
+        videos: [
+          { title: 'Como criar um aplicativo do zero com Google Apps Script', channel: 'Wkelnior', url: 'https://www.youtube.com/watch?v=Uj6mMHmQIMI' },
+          { title: 'Conectar IA Gemini em um Web App com Apps Script', channel: 'Canal SGP', url: 'https://www.youtube.com/watch?v=ycYodfOHG1s' }
+        ]
+      },
+      {
+        id: 'tool-n8n',
+        name: 'n8n Self-hosted',
+        category: 'Automação & Backend',
+        badge: 'Orquestração',
+        role: 'Conecta webhooks, WhatsApp, planilhas, CRMs e agentes de IA em fluxos visuais automatizados rodando em servidor próprio.',
+        metaphor: 'Uma pista de dominós inteligente: um evento acontece e dispara automaticamente toda a sequência de tarefas.',
+        videos: [
+          { title: 'Webhooks no n8n: Guia Completo para Iniciantes', channel: 'Matheus Battisti', url: 'https://www.youtube.com/watch?v=GH6vvqpcbqA' },
+          { title: 'n8n + Google Sheets: Como Conectar e Criar Agente', channel: 'Matheus Battisti', url: 'https://www.youtube.com/watch?v=rEt_Z0nlw28' }
+        ]
+      },
+      {
+        id: 'tool-github',
+        name: 'GitHub & GitHub Pages',
+        category: 'Web & Deploy',
+        badge: 'Versionamento & Host',
+        role: 'Controle de versão de todo código da agência e hospedagem gratuita, rápida e segura para nossos web apps estáticos.',
+        metaphor: 'O cofre com máquina do tempo para o código (GitHub) junto com uma vitrine gratuita na rua principal (Pages).',
+        videos: [
+          { title: 'Como colocar seu SITE no AR de GRAÇA com o GitHub Pages', channel: 'Larissa Kich', url: 'https://www.youtube.com/watch?v=q3vsAtijvgA' },
+          { title: 'Tutorial GitHub na Prática', channel: 'Alexandre Leutz', url: 'https://www.youtube.com/watch?v=BUGZZaChiYw' }
+        ]
+      },
+      {
+        id: 'tool-gemini',
+        name: 'Gemini & Google AI Studio',
+        category: 'IA & Agentes',
+        badge: 'Modelos & Prompts',
+        role: 'Laboratório rápido para testar prompts, estruturar arquiteturas, gerar protótipos iniciais e integrar IA nos produtos dos clientes.',
+        metaphor: 'A bancada de testes onde você conversa com o cérebro da IA antes de colocar o motor dentro do carro.',
+        videos: [
+          { title: 'LLM: A tecnologia por trás da IA textual', channel: 'Curso em Vídeo', url: 'https://www.youtube.com/watch?v=dqTZCknuctk' },
+          { title: 'Design de Prompt: Introdução à Engenharia de Prompt', channel: 'Curso em Vídeo', url: 'https://www.youtube.com/watch?v=ATp4Q4UD-c8' }
+        ]
+      },
+      {
+        id: 'tool-chrome-ext',
+        name: 'Extensões Chrome (Manifest V3)',
+        category: 'Web & Deploy',
+        badge: 'Produtividade Web',
+        role: 'Ferramentas sob medida instaladas no navegador do cliente para automatizar rotinas dentro de sistemas que ele já usa.',
+        metaphor: 'Um óculos especial que adiciona botões mágicos e atalhos úteis em cima de qualquer site.',
+        videos: [
+          { title: 'Como criar sua própria extensão do Chrome com IA', channel: 'Chiara Costa', url: 'https://www.youtube.com/watch?v=86prl5aoMUA' },
+          { title: 'Como criar uma extensão para o Google Chrome', channel: 'Trilha Info', url: 'https://www.youtube.com/watch?v=00l0urxnc-w' }
+        ]
+      }
+    ];
+
+    /**
+     * DADOS: Trilha de Estudos (5 Módulos • 15 Tópicos com links reais verificados)
+     */
+    const MODULES = [
+      {
+        id: 'mod-1',
+        number: 'Módulo 01',
+        title: 'Ecossistema & Produto Entre Nós',
+        subtitle: 'Virando a chave da faculdade para produtos enxutos, claros e vendáveis.',
+        topics: [
+          {
+            id: 'm1t1',
+            title: '1.1 Como a Entre Nós transforma protótipos em produtos reais',
+            tag: 'Produto & MVP',
+            metaphor: 'Imagine montar uma barraquinha de limonada antes de construir uma fábrica de sucos. Primeiro testamos se o bairro gosta; quando dá certo, você entra para colocar geladeira, água filtrada e caixa seguro.',
+            practical: 'Na Entre Nós, validamos a dor primeiro com MVP rápido. Seu papel é decidir o que precisa ser refatorado, o que precisa ser blindado e o que deve continuar simples para entregar valor rápido ao cliente.',
+            videos: [
+              { title: 'O que é MVP (Produto Mínimo Viável)? Exemplos Práticos', channel: 'Gabriel Valle', duration: '05:48', url: 'https://www.youtube.com/watch?v=i6nWH7STrb4' },
+              { title: 'SOLID fica FÁCIL com Essas Ilustrações', channel: 'Filipe Deschamps', duration: '12:51', url: 'https://www.youtube.com/watch?v=6SfrO3D4dHM' }
+            ]
+          },
+          {
+            id: 'm1t2',
+            title: '1.2 Comunicação técnica e tradução entre negócio e código',
+            tag: 'Qualidade & Negócio',
+            metaphor: 'É como traduzir uma receita de vó para um livro de cozinha profissional: o cliente conta o que precisa no dia a dia e você transforma isso em passos claros, organizados e fáceis de manter.',
+            practical: 'Usamos Clean Code e comunicação objetiva para alinhar o que a Sukha desenha com o cliente e o que você estrutura no código — sem complexidade desnecessária.',
+            videos: [
+              { title: 'Clean Code // Dicionário do Programador', channel: 'Código Fonte TV', duration: '14:22', url: 'https://www.youtube.com/watch?v=ln6t3uyTveQ' },
+              { title: 'SOLID, Clean Code e Design Patterns: Pare de Buscar o Código Perfeito!', channel: 'Renato Augusto', duration: '08:23', url: 'https://www.youtube.com/watch?v=yZRd_EWUs1g' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mod-2',
+        number: 'Módulo 02',
+        title: 'Fundamentos de IA & Google Antigravity',
+        subtitle: 'Do básico de LLMs até liderar agentes de programação com rigor de engenharia.',
+        topics: [
+          {
+            id: 'm2t1',
+            title: '2.1 Fundamentos de IA do Zero: o que é LLM, Prompt e Agente?',
+            tag: 'Base de IA',
+            metaphor: 'Pense em um estagiário genial que leu quase todos os livros do mundo: ele é o LLM. O bilhete com suas instruções é o Prompt. Quando você dá a ele acesso ao computador e ao terminal para executar e testar sozinho, ele vira um Agente!',
+            practical: 'Entender essa diferença tira o mistério da IA e mostra exatamente onde entra a sua formação em Engenharia de Software: definir arquitetura, dar contexto certo e validar o resultado.',
+            videos: [
+              { title: 'LLM: A tecnologia por trás da IA textual', channel: 'Curso em Vídeo', duration: '18:40', url: 'https://www.youtube.com/watch?v=dqTZCknuctk' },
+              { title: 'AI Agents, LLM e RAG Explicados em 5 Minutos', channel: 'Jornada de Dados', duration: '06:59', url: 'https://www.youtube.com/watch?v=GZU3bPkjpTI' },
+              { title: 'Design de Prompt: Introdução à Engenharia de Prompt', channel: 'Curso em Vídeo', duration: '14:58', url: 'https://www.youtube.com/watch?v=ATp4Q4UD-c8' }
+            ]
+          },
+          {
+            id: 'm2t2',
+            title: '2.2 Primeiros passos no Google Antigravity',
+            tag: 'Antigravity',
+            metaphor: 'Em vez de assentar tijolo por tijolo sozinho, você vira o mestre de obras. O Antigravity é uma equipe veloz de pedreiros que constrói a parede em minutos enquanto você confere o alinhamento.',
+            practical: 'Você vai usar o Google Antigravity para criar funcionalidades, refatorar protótipos da Sukha e acelerar entregas mantendo controle total sobre cada arquivo alterado.',
+            videos: [
+              { title: 'Learn the basics of Google Antigravity', channel: 'Google Antigravity', duration: '13:54', url: 'https://www.youtube.com/watch?v=nTOVIGsqCuY' },
+              { title: 'Como usar o AntiGravity melhor que 99% das pessoas', channel: 'Enzo Barbatto', duration: '14:23', url: 'https://www.youtube.com/watch?v=DIqLI5Vgacc' },
+              { title: 'Domine 80% do Antigravity em 25 minutos', channel: 'Chiara Costa', duration: '25:41', url: 'https://www.youtube.com/watch?v=nq4IGuYZzLs' }
+            ]
+          },
+          {
+            id: 'm2t3',
+            title: '2.3 Regras, Workflows e Customizações no Antigravity',
+            tag: 'Rules & Workflows',
+            metaphor: 'É como colar as regras do jogo na parede antes da partida começar. O agente obedece o padrão da casa automaticamente, sem você precisar repetir as mesmas instruções toda vez.',
+            practical: 'Criar arquivos de Rules e Workflows no workspace garante que todo projeto da Entre Nós nasça seguindo nossos padrões de segurança, responsividade e organização.',
+            videos: [
+              { title: 'Definindo Regras e Workflows na IDE do Google Antigravity', channel: 'Fellyph Cintra', duration: '09:41', url: 'https://www.youtube.com/watch?v=8iYdVb3sh0Q' },
+              { title: 'Antigravity Customizations: O que ninguém te explicou ainda', channel: 'Matheus Battisti', duration: '18:43', url: 'https://www.youtube.com/watch?v=g8vJ-x5u3ZE' },
+              { title: 'Agentes de IA (O que são e como trabalhar com eles)', channel: 'Código Fonte TV', duration: '18:40', url: 'https://www.youtube.com/watch?v=wxD8MaD0xXk' }
+            ]
+          },
+          {
+            id: 'm2t4',
+            title: '2.4 Code Review, Diffs e Qualidade em Código Gerado por IA',
+            tag: 'Code Review',
+            metaphor: 'A IA escreve muito rápido, como alguém jogando todos os brinquedos dentro do armário. Fazer Code Review é conferir cada prateleira e cada etiqueta antes de fechar a porta.',
+            practical: 'Nunca aceitamos código cegamente: revisamos diffs, checamos nomes claros, tratamento de erros e garantimos que nada desnecessário ou inseguro vá para produção.',
+            videos: [
+              { title: 'Como revisar código gerado pela IA na prática', channel: 'Rafael Quintanilha', duration: '32:33', url: 'https://www.youtube.com/watch?v=p5gCnsMJfPg' },
+              { title: 'Clean Code como Critério para Código Gerado por IA', channel: 'Patrick Brito', duration: '35:04', url: 'https://www.youtube.com/watch?v=7zq-rNdou84' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mod-3',
+        number: 'Módulo 03',
+        title: 'Segurança, Hardening & LGPD',
+        subtitle: 'O diferencial de um Engenheiro de Software blindando aplicações reais.',
+        topics: [
+          {
+            id: 'm3t1',
+            title: '3.1 OWASP Top 10 e Auditoria de Código de IA (XSS e Injeção)',
+            tag: 'OWASP & XSS',
+            metaphor: 'Um ataque XSS é como alguém escrever uma ordem secreta no campo "Seu Nome" — tipo "ei computador, me dê as senhas!" — e o site obedecer. Blindar é ensinar o site a ler tudo apenas como texto inofensivo.',
+            practical: 'Auditar protótipos feitos por IA eliminando innerHTML inseguro, validando entradas no backend e checando as vulnerabilidades mais comuns do OWASP Top 10.',
+            videos: [
+              { title: 'Top 10 OWASP: As Maiores Vulnerabilidades de Segurança', channel: 'Canal TI', duration: '05:29', url: 'https://www.youtube.com/watch?v=M-stDbI0wGI' },
+              { title: 'Cross Site Scripting (XSS) na prática', channel: 'Solyd Offensive Security', duration: '16:22', url: 'https://www.youtube.com/watch?v=XQiiyQlfOw4' }
+            ]
+          },
+          {
+            id: 'm3t2',
+            title: '3.2 Proteção de API Keys, Variáveis de Ambiente e CORS',
+            tag: 'Hardening',
+            metaphor: 'Colocar uma chave de API direto no HTML é igual colar o cartão de crédito com a senha escrita na vitrine da loja. Qualquer curioso aperta F12 e vê. O lugar do cartão é no cofre dos fundos (o backend).',
+            practical: 'Proteger chaves do Gemini, WhatsApp e bancos usando variáveis de ambiente (.env / PropertiesService), proxy seguro no backend e regras corretas de CORS e autenticação.',
+            videos: [
+              { title: 'Variáveis de ambiente (.env e .gitignore) para proteger chaves', channel: 'Academify', duration: '01:40', url: 'https://www.youtube.com/watch?v=1TbDwBdKL_8' },
+              { title: 'CORS em 6 minutos', channel: 'Código Fonte TV', duration: '06:39', url: 'https://www.youtube.com/watch?v=GZV-FUdeVwE' },
+              { title: 'OAuth 2 // Dicionário do Programador', channel: 'Código Fonte TV', duration: '09:02', url: 'https://www.youtube.com/watch?v=z-RuvnMlw34' }
+            ]
+          },
+          {
+            id: 'm3t3',
+            title: '3.3 LGPD na Prática para Sistemas de Clientes',
+            tag: 'LGPD',
+            metaphor: 'A LGPD é como guardar a mochila de um amigo na sua casa: você só guarda o que combinaram, avisa onde vai ficar, tranca a porta para estranhos não mexerem e apaga tudo se ele pedir.',
+            practical: 'Aplicar minimização de dados, aviso claro de finalidade, controle de acesso nas planilhas/bancos e exclusão simples para proteger a Entre Nós e nossos clientes locais.',
+            videos: [
+              { title: 'LGPD na Prática: O Que Todo Desenvolvedor Precisa Saber', channel: 'Desenvolvimento Web DF', duration: '05:30', url: 'https://www.youtube.com/watch?v=kutMzWW8NBM' },
+              { title: 'O básico da LGPD para programadores', channel: 'Sou DevOps', duration: '10:52', url: 'https://www.youtube.com/watch?v=bhtizfYN3hQ' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mod-4',
+        number: 'Módulo 04',
+        title: 'Stack Real da Entre Nós',
+        subtitle: 'Dominando as ferramentas que sustentam nossos projetos hoje.',
+        topics: [
+          {
+            id: 'm4t1',
+            title: '4.1 Google Apps Script + Sheets como Backend Seguro (LockService e Properties)',
+            tag: 'Apps Script',
+            metaphor: 'O LockService é a fila organizada na porta do caderno: entra um pedido por vez para duas pessoas não rabiscarem na mesma linha. O PropertiesService é a gaveta com chave onde guardamos senhas.',
+            practical: 'Criar Web Apps estáveis com respostas JSON padronizadas, controle de concorrência e segredos protegidos — exatamente como esta plataforma que você está usando agora!',
+            videos: [
+              { title: 'Minicurso Completo de Google Apps Script', channel: 'PETee UFRN', duration: '1:41:13', url: 'https://www.youtube.com/watch?v=n5cV5N3xpXA' },
+              { title: 'Como criar um app do zero com Google Apps Script', channel: 'Wkelnior', duration: '31:53', url: 'https://www.youtube.com/watch?v=Uj6mMHmQIMI' },
+              { title: 'Conectar IA Gemini em Web App com Apps Script', channel: 'Canal SGP', duration: '06:18', url: 'https://www.youtube.com/watch?v=ycYodfOHG1s' }
+            ]
+          },
+          {
+            id: 'm4t2',
+            title: '4.2 n8n, Webhooks Seguros e Tratamento de Erros',
+            tag: 'n8n & Webhooks',
+            metaphor: 'O Header Auth é o porteiro na entrada da pista de dominós conferindo a senha. E o Error Workflow é o alarme que toca no seu celular se algum dominó travar no meio do caminho.',
+            practical: 'Estruturar automações confiáveis com autenticação no webhook, validação de campos obrigatórios e alertas de erro para nenhum lead ou agendamento se perder.',
+            videos: [
+              { title: 'Webhooks no n8n: Guia Completo', channel: 'Matheus Battisti', duration: '32:47', url: 'https://www.youtube.com/watch?v=GH6vvqpcbqA' },
+              { title: 'n8n + Google Sheets na Prática', channel: 'Matheus Battisti', duration: '22:14', url: 'https://www.youtube.com/watch?v=rEt_Z0nlw28' },
+              { title: 'Error Handling Guide no n8n', channel: 'Ryan & Matt', duration: '20:44', url: 'https://www.youtube.com/watch?v=P6mDoYk9pW4' }
+            ]
+          },
+          {
+            id: 'm4t3',
+            title: '4.3 Extensões Chrome (Manifest V3) e Deploy no GitHub Pages',
+            tag: 'Chrome & Pages',
+            metaphor: 'Uma extensão Manifest V3 é um assistente educado no navegador que só pede permissão para os cômodos que precisa. E o GitHub Pages é a vitrine gratuita e rápida onde colocamos nossos web apps no ar.',
+            practical: 'Desenvolver extensões leves para otimizar rotinas dos clientes e publicar aplicações estáticas limpas e seguras diretamente pelo GitHub Pages.',
+            videos: [
+              { title: 'Criar extensão do Chrome com IA', channel: 'Chiara Costa', duration: '10:52', url: 'https://www.youtube.com/watch?v=86prl5aoMUA' },
+              { title: 'Como criar uma extensão para o Chrome', channel: 'Trilha Info', duration: '15:10', url: 'https://www.youtube.com/watch?v=00l0urxnc-w' },
+              { title: 'Colocar site no ar de graça com GitHub Pages', channel: 'Larissa Kich', duration: '05:44', url: 'https://www.youtube.com/watch?v=q3vsAtijvgA' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mod-5',
+        number: 'Módulo 05',
+        title: 'Produto, Arquitetura & Escala',
+        subtitle: 'Garantindo qualidade profissional e base replicável antes de ir para o cliente.',
+        topics: [
+          {
+            id: 'm5t1',
+            title: '5.1 De Projeto Único para Micro-SaaS Replicável (Single vs Multi-tenant)',
+            tag: 'Arquitetura SaaS',
+            metaphor: 'Single-tenant é construir uma casinha separada para cada família; Multi-tenant é construir um prédio onde cada família tem a chave só do seu apartamento, dividindo a mesma estrutura.',
+            practical: 'Quando uma solução funciona bem para um cliente, separar configuração (cores, logo, IDs) do motor do sistema permite replicar para outros negócios em minutos.',
+            videos: [
+              { title: 'SaaS Single-tenant vs Multi-tenant', channel: 'Rocketseat', duration: '06:03', url: 'https://www.youtube.com/watch?v=fZeNbnMqMLM' },
+              { title: 'Guia completo de Micro-SaaS', channel: 'Bruno Okamoto', duration: '49:19', url: 'https://www.youtube.com/watch?v=KCdvVD1yV1Y' }
+            ]
+          },
+          {
+            id: 'm5t2',
+            title: '5.2 Documentação Viva, Versionamento e Padrão Entre Nós',
+            tag: 'GitHub & Docs',
+            metaphor: 'Um bom README é como colar um bilhete na tampa da caixa de brinquedos explicando onde ficam as pilhas e como liga. Daqui a 6 meses, ninguém perde tempo tentando adivinhar como o projeto funciona.',
+            practical: 'Padronizar commits, branches, .gitignore (nunca subir senhas!) e um README objetivo garante manutenção rápida quando tivermos vários clientes rodando ao mesmo tempo.',
+            videos: [
+              { title: 'Tutorial GitHub na Prática', channel: 'Alexandre Leutz', duration: '18:54', url: 'https://www.youtube.com/watch?v=BUGZZaChiYw' },
+              { title: 'Como montar um README profissional no GitHub', channel: 'Fernanda Kipper', duration: '12:15', url: 'https://www.youtube.com/watch?v=Dpk5LaRTEig' }
+            ]
+          },
+          {
+            id: 'm5t3',
+            title: '5.3 Checklist de Entrega Segura para Clientes Locais',
+            tag: 'Go-Live',
+            metaphor: 'É a lista que o piloto confere antes de decolar: portas fechadas, combustível checado e instrumentos ligados. Assim nenhum detalhe escapa antes de entregar o link ao cliente.',
+            practical: 'Antes de cada entrega final, validamos performance no 4G, segurança, privacidade, links, formulários e orientações claras para o cliente usar sem atrito.',
+            videos: [
+              { title: 'Guia prático para iniciar um SaaS', channel: 'O Novo Programador', duration: '16:20', url: 'https://www.youtube.com/watch?v=9JwCjBjOR2I' },
+              { title: 'Antes de criar um Micro SaaS veja isso', channel: 'André Elias', duration: '10:02', url: 'https://www.youtube.com/watch?v=UBntebTUGa0' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * DADOS: Laboratório de Missões Práticas (Aba 4)
+     */
+    const MISSIONS = [
+      {
+        id: 'mis-1',
+        number: 'Missão 01',
+        title: 'Auditoria & Blindagem de um Web App (Hardening + XSS + LGPD)',
+        goal: 'Auditar um protótipo real da Entre Nós, eliminando riscos de segurança comuns em códigos gerados por IA e deixando o projeto pronto para produção.',
+        doneCriteria: 'Zero segredos expostos no front-end, inputs sanitizados contra XSS, tratamento de erros ativo e README completo no repositório.',
+        tasks: [
+          { id: 'mis1-1', text: 'Mapear todos os campos de entrada de dados e chamadas externas do protótipo.' },
+          { id: 'mis1-2', text: 'Eliminar usos inseguros de innerHTML e aplicar sanitização contra XSS.' },
+          { id: 'mis1-3', text: 'Garantir que nenhuma chave ou segredo fique exposto no HTML/JS do navegador.' },
+          { id: 'mis1-4', text: 'Aplicar aviso claro de finalidade dos dados (LGPD) e finalizar README.' }
+        ]
+      },
+      {
+        id: 'mis-2',
+        number: 'Missão 02',
+        title: 'Fluxo Seguro de Pré-Agendamento (Apps Script + LockService + PropertiesService)',
+        goal: 'Estruturar um backend enxuto em Google Apps Script + Sheets para receber pré-agendamentos com concorrência controlada e conformidade com a LGPD.',
+        doneCriteria: 'Requisições sem token/PIN válido são bloqueadas, LockService evita sobrescrita simultânea e apenas os dados estritamente necessários são coletados.',
+        tasks: [
+          { id: 'mis2-1', text: 'Configurar segredos no PropertiesService e validar autenticação no doPost/doGet.' },
+          { id: 'mis2-2', text: 'Implementar LockService.getScriptLock() para evitar conflito de gravação.' },
+          { id: 'mis2-3', text: 'Validar payload recebido (campos obrigatórios e formatos) antes de gravar.' },
+          { id: 'mis2-4', text: 'Aplicar minimização de dados e testar resposta JSON padronizada.' }
+        ]
+      },
+      {
+        id: 'mis-3',
+        number: 'Missão 03',
+        title: 'Setup do Padrão Entre Nós no Google Antigravity (Regras + Workflow + README)',
+        goal: 'Montar o workspace padrão de engenharia da Entre Nós no Google Antigravity para acelerar entregas sem abrir mão de qualidade.',
+        doneCriteria: 'Workspace configurado com Rules de segurança ativas, Workflow de Code Review pronto e primeira refatoração revisada via diff.',
+        tasks: [
+          { id: 'mis3-1', text: 'Configurar Git local e estrutura padrão de pastas para projetos da Entre Nós.' },
+          { id: 'mis3-2', text: 'Criar arquivo de Rules no Antigravity proibindo hardcode de chaves e exigindo validação.' },
+          { id: 'mis3-3', text: 'Criar um Workflow de Code Review focado em OWASP, responsividade e Clean Code.' },
+          { id: 'mis3-4', text: 'Executar uma refatoração assistida por agente revisando cada linha do diff.' }
+        ]
+      }
+    ];
+
+    /**
+     * Estado global da aplicação
+     */
+    let state = {
+      activeTab: 'visao-geral',
+      activeWorkflowStep: 'step-1',
+      activeToolCategory: 'Todos',
+      completedTopics: [],
+      completedMissions: [],
+      notes: {},
+      openTopics: { m1t1: true },
+      doubts: {},
+      deepDives: {},
+      fixation: {},
+      lastActivity: '',
+      theme: 'light',    // 'light' | 'dark'
+      viewMode: 'padrao' // 'padrao' | 'foco'
+    };
+
+    let noteDebounceTimer = null;
+    let toastTimer = null;
+
+    /**
+     * Utilitários auxiliares
+     */
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+
+    function formatSaoPauloDateTime(input) {
+      let dateObj = null;
+      if (input instanceof Date && !isNaN(input.getTime())) {
+        dateObj = input;
+      } else if (typeof input === 'string' && input.trim() !== '') {
+        const trimmed = input.trim();
+        const brMatch = trimmed.match(/^(\d{2}\/\d{2}\/\d{4})(?:\s*(?:às)?\s*)(\d{2}:\d{2})(?::\d{2})?$/);
+        if (brMatch) {
+          return brMatch[1] + ' às ' + brMatch[2];
+        }
+        const parsed = new Date(trimmed);
+        if (!isNaN(parsed.getTime())) {
+          dateObj = parsed;
+        } else {
+          return trimmed;
+        }
+      } else {
+        dateObj = new Date();
+      }
+      try {
+        const parts = new Intl.DateTimeFormat('pt-BR', {
+          timeZone: 'America/Sao_Paulo',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(dateObj);
+        const map = {};
+        parts.forEach(function (p) { map[p.type] = p.value; });
+        return map.day + '/' + map.month + '/' + map.year + ' às ' + map.hour + ':' + map.minute;
+      } catch (err) {
+        return dateObj.toLocaleString('pt-BR');
+      }
+    }
+
+    function getTotalItemsCount() {
+      const totalTopics = MODULES.reduce(function (acc, m) { return acc + m.topics.length; }, 0);
+      const totalMissions = MISSIONS.reduce(function (acc, m) { return acc + m.tasks.length; }, 0);
+      return { totalTopics: totalTopics, totalMissions: totalMissions, totalItems: totalTopics + totalMissions };
+    }
+
+    function getProgressMetrics() {
+      const counts = getTotalItemsCount();
+      const doneTopics = state.completedTopics.length;
+      const doneMissions = state.completedMissions.length;
+      const doneAll = doneTopics + doneMissions;
+      const percent = counts.totalItems > 0 ? Math.round((doneAll / counts.totalItems) * 100) : 0;
+      return {
+        doneTopics: doneTopics,
+        totalTopics: counts.totalTopics,
+        doneMissions: doneMissions,
+        totalMissions: counts.totalMissions,
+        totalItems: counts.totalItems,
+        percent: percent
+      };
+    }
+
+    function hasAnyLocalProgress() {
+      const hasNotes = Object.keys(state.notes).some(function (k) {
+        return String(state.notes[k] || '').trim() !== '';
+      });
+      return state.completedTopics.length > 0 || state.completedMissions.length > 0 || hasNotes;
+    }
+
+    /**
+     * =========================================================
+     * PREFERÊNCIAS DE TEMA (Claro/Escuro) & VISUALIZAÇÃO (Padrão/Foco)
+     * =========================================================
+     */
+    function applyThemeAndView() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', state.theme);
+      root.setAttribute('data-view', state.viewMode);
+
+      // Atualiza botões Padrão / Foco
+      const btnPadrao = document.getElementById('btn-view-padrao');
+      const btnFoco = document.getElementById('btn-view-foco');
+      if (btnPadrao && btnFoco) {
+        const isFoco = state.viewMode === 'foco';
+        btnPadrao.setAttribute('aria-pressed', isFoco ? 'false' : 'true');
+        btnFoco.setAttribute('aria-pressed', isFoco ? 'true' : 'false');
+
+        btnPadrao.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer ' +
+          (!isFoco ? 'bg-heroBg text-heroText' : 'text-muted hover:text-ink');
+        btnFoco.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer ' +
+          (isFoco ? 'bg-sage text-white' : 'text-muted hover:text-ink');
+      }
+
+      // Atualiza botão Tema Claro / Escuro
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const themeLabel = document.getElementById('theme-label');
+      if (iconSun && iconMoon && themeLabel) {
+        if (state.theme === 'dark') {
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+          themeLabel.textContent = 'Claro';
+        } else {
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+          themeLabel.textContent = 'Escuro';
+        }
+      }
+    }
+
+    function setTheme(newTheme) {
+      state.theme = newTheme === 'dark' ? 'dark' : 'light';
+      safeStorage.set(THEME_STORAGE_KEY, state.theme);
+      applyThemeAndView();
+    }
+
+    function setViewMode(newMode) {
+      state.viewMode = newMode === 'foco' ? 'foco' : 'padrao';
+      safeStorage.set(VIEW_STORAGE_KEY, state.viewMode);
+
+      // No modo Foco, mantém apenas 1 tópico aberto por vez na Trilha
+      if (state.viewMode === 'foco') {
+        const openIds = Object.keys(state.openTopics).filter(function (k) { return state.openTopics[k]; });
+        if (openIds.length > 1) {
+          const firstOpen = openIds[0];
+          state.openTopics = {};
+          state.openTopics[firstOpen] = true;
+          saveLocalState();
+          renderModules();
+        }
+      }
+
+      applyThemeAndView();
+      showToast(state.viewMode === 'foco' ? 'Visualização Foco ativada' : 'Visualização Padrão ativada');
+    }
+
+    /**
+     * Carrega e salva estado local via safeStorage
+     */
+    function loadLocalState() {
+      try {
+        const savedTheme = safeStorage.get(THEME_STORAGE_KEY);
+        const savedView = safeStorage.get(VIEW_STORAGE_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
+        if (savedView === 'padrao' || savedView === 'foco') state.viewMode = savedView;
+
+        const raw = safeStorage.get(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state.activeTab = parsed.activeTab || 'visao-geral';
+        state.activeWorkflowStep = parsed.activeWorkflowStep || 'step-1';
+        state.activeToolCategory = parsed.activeToolCategory || 'Todos';
+        state.completedTopics = Array.isArray(parsed.completedTopics) ? parsed.completedTopics : [];
+        state.completedMissions = Array.isArray(parsed.completedMissions) ? parsed.completedMissions : [];
+        state.notes = (parsed.notes && typeof parsed.notes === 'object') ? parsed.notes : {};
+        state.openTopics = (parsed.openTopics && typeof parsed.openTopics === 'object') ? parsed.openTopics : { m1t1: true };
+        state.doubts = (parsed.doubts && typeof parsed.doubts === 'object') ? parsed.doubts : {};
+        state.deepDives = (parsed.deepDives && typeof parsed.deepDives === 'object') ? parsed.deepDives : {};
+        state.fixation = (parsed.fixation && typeof parsed.fixation === 'object') ? parsed.fixation : {};
+        state.lastActivity = parsed.lastActivity || '';
+      } catch (err) {
+        // Mantém estado padrão seguro
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        safeStorage.set(STORAGE_KEY, JSON.stringify({
+          activeTab: state.activeTab,
+          activeWorkflowStep: state.activeWorkflowStep,
+          activeToolCategory: state.activeToolCategory,
+          completedTopics: state.completedTopics,
+          completedMissions: state.completedMissions,
+          notes: state.notes,
+          doubts: state.doubts,
+          deepDives: state.deepDives,
+          fixation: state.fixation,
+          openTopics: state.openTopics,
+          lastActivity: state.lastActivity
+        }));
+      } catch (err) {
+        // Fallback já tratado
+      }
+    }
+
+    /**
+     * Toast de feedback
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    /**
+     * Atualiza barras e indicadores de progresso
+     */
+    function updateProgressUI() {
+      const m = getProgressMetrics();
+
+      const headerPct = document.getElementById('header-progress-pct');
+      const headerBar = document.getElementById('header-progress-bar');
+      const heroPct = document.getElementById('hero-progress-pct');
+      const heroBar = document.getElementById('hero-progress-bar');
+      const heroTopics = document.getElementById('hero-topics-count');
+      const heroMissions = document.getElementById('hero-missions-count');
+
+      if (headerPct) headerPct.textContent = m.percent + '%';
+      if (headerBar) {
+        headerBar.style.width = m.percent + '%';
+        headerBar.className = 'h-full transition-all duration-500 ease-out ' + (m.percent === 100 ? 'bg-sage' : 'bg-terracotta');
+      }
+      if (heroPct) heroPct.textContent = m.percent + '%';
+      if (heroBar) heroBar.style.width = m.percent + '%';
+      if (heroTopics) heroTopics.textContent = m.doneTopics + '/' + m.totalTopics;
+      if (heroMissions) heroMissions.textContent = m.doneMissions + '/' + m.totalMissions;
+
+      MODULES.forEach(function (mod) {
+        const modTotal = mod.topics.length;
+        const modDone = mod.topics.filter(function (t) {
+          return state.completedTopics.indexOf(t.id) !== -1;
+        }).length;
+        const modPct = Math.round((modDone / modTotal) * 100);
+        const barEl = document.getElementById('mod-bar-' + mod.id);
+        const textEl = document.getElementById('mod-text-' + mod.id);
+        if (barEl) barEl.style.width = modPct + '%';
+        if (textEl) textEl.textContent = modDone + '/' + modTotal + ' concluídos (' + modPct + '%)';
+      });
+    }
+
+    /**
+     * Alterna entre as 4 abas principais
+     */
+    function setActiveTab(tabId, shouldScroll) {
+      state.activeTab = tabId;
+      saveLocalState();
+
+      document.querySelectorAll('.tab-panel').forEach(function (panel) {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById('tab-' + tabId);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        const isSelected = btn.getAttribute('data-tab') === tabId;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          btn.className = 'tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border bg-heroBg text-heroText border-heroBg shadow-sm';
+          if (shouldScroll && btn.scrollIntoView) {
+            btn.scrollIntoView({ behavior: state.viewMode === 'foco' ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+          }
+        } else {
+          btn.className = 'tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border bg-paper text-muted border-borderSoft hover:border-terracotta/50 hover:text-ink';
+        }
+      });
+
+      if (shouldScroll) {
+        window.scrollTo({ top: 0, behavior: state.viewMode === 'foco' ? 'auto' : 'smooth' });
+      }
+    }
+
+    /**
+     * RENDER: Fluxo de Trabalho em 4 Etapas (Aba 1)
+     */
+    function renderWorkflow() {
+      const stepsEl = document.getElementById('workflow-steps');
+      const detailEl = document.getElementById('workflow-detail');
+      if (!stepsEl || !detailEl) return;
+
+      stepsEl.innerHTML = WORKFLOW_STEPS.map(function (step) {
+        const active = step.id === state.activeWorkflowStep;
+        return (
+          '<button type="button" onclick="selectWorkflowStep(\'' + step.id + '\')" ' +
+          'aria-pressed="' + (active ? 'true' : 'false') + '" ' +
+          'class="text-left p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer ' +
+          (active
+            ? 'bg-amberSoft border-terracotta shadow-sm ring-1 ring-terracotta/25'
+            : 'bg-paper border-borderSoft hover:border-terracotta/40') + '">' +
+            '<div class="flex items-center justify-between mb-1.5">' +
+              '<span class="font-mono text-[11px] font-bold ' + (active ? 'text-terracotta' : 'text-muted') + '">ETAPA ' + step.number + '</span>' +
+              '<span class="w-2.5 h-2.5 rounded-full ' + (active ? 'bg-terracotta' : 'bg-borderSoft') + '"></span>' +
+            '</div>' +
+            '<div class="font-serif font-bold text-sm sm:text-base text-ink leading-snug">' + step.shortTitle + '</div>' +
+            '<div class="text-[11px] text-muted mt-1 truncate">' + step.badge + '</div>' +
+          '</button>'
+        );
+      }).join('');
+
+      let idx = WORKFLOW_STEPS.findIndex(function (s) { return s.id === state.activeWorkflowStep; });
+      if (idx < 0) idx = 0;
+      const current = WORKFLOW_STEPS[idx];
+      const prevStep = idx > 0 ? WORKFLOW_STEPS[idx - 1] : null;
+      const nextStep = idx < WORKFLOW_STEPS.length - 1 ? WORKFLOW_STEPS[idx + 1] : null;
+
+      detailEl.innerHTML =
+        '<div class="space-y-5">' +
+          '<div class="pb-3 border-b border-borderSoft">' +
+            '<span class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">' + current.badge + '</span>' +
+            '<h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5">' + current.title + '</h3>' +
+          '</div>' +
+
+          '<div class="bg-sageLight border border-sage/25 rounded-2xl p-4 space-y-1">' +
+            '<div class="font-mono text-[11px] uppercase tracking-wider text-sage font-semibold">Explicando de um jeito simples (Metáfora)</div>' +
+            '<p class="text-sm text-ink leading-relaxed">' + current.metaphor + '</p>' +
+          '</div>' +
+
+          '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">' +
+            '<div class="bg-surface border border-borderSoft rounded-2xl p-4 space-y-2.5">' +
+              '<h4 class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">Responsabilidades • Sukha</h4>' +
+              '<ul class="space-y-2 text-sm text-muted">' +
+                current.sukhaResponsibilities.map(function (r) {
+                  return '<li class="flex items-start gap-2"><span class="text-terracotta font-bold">•</span><span>' + r + '</span></li>';
+                }).join('') +
+              '</ul>' +
+            '</div>' +
+
+            '<div class="bg-surface border border-borderSoft rounded-2xl p-4 space-y-2.5">' +
+              '<h4 class="font-mono text-xs uppercase tracking-wider text-ink font-semibold">Responsabilidades • Matheus</h4>' +
+              '<ul class="space-y-2 text-sm text-muted">' +
+                current.matheusResponsibilities.map(function (r) {
+                  return '<li class="flex items-start gap-2"><span class="text-ink font-bold">•</span><span>' + r + '</span></li>';
+                }).join('') +
+              '</ul>' +
+            '</div>' +
+
+            '<div class="bg-surface border border-borderSoft rounded-2xl p-4 space-y-2.5">' +
+              '<h4 class="font-mono text-xs uppercase tracking-wider text-sage font-semibold">Entregáveis da Etapa</h4>' +
+              '<ul class="space-y-2 text-sm text-muted">' +
+                current.deliverables.map(function (d) {
+                  return '<li class="flex items-start gap-2">' +
+                    '<svg class="w-4 h-4 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' +
+                    '<span>' + d + '</span></li>';
+                }).join('') +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="flex items-center justify-between gap-2 pt-3 border-t border-borderSoft">' +
+            (prevStep
+              ? '<button type="button" onclick="selectWorkflowStep(\'' + prevStep.id + '\')" class="px-3.5 py-2 rounded-xl bg-surface hover:bg-borderSoft/40 border border-borderSoft text-xs font-semibold text-ink cursor-pointer">← Etapa anterior</button>'
+              : '<span></span>') +
+            (nextStep
+              ? '<button type="button" onclick="selectWorkflowStep(\'' + nextStep.id + '\')" class="px-3.5 py-2 rounded-xl bg-heroBg hover:opacity-90 text-heroText text-xs font-semibold cursor-pointer">Próxima etapa →</button>'
+              : '<button type="button" onclick="setActiveTab(\'arsenal\', true)" class="px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold cursor-pointer">Ir para Arsenal de Ferramentas →</button>') +
+          '</div>' +
+        '</div>';
+    }
+
+    function selectWorkflowStep(stepId) {
+      state.activeWorkflowStep = stepId;
+      saveLocalState();
+      renderWorkflow();
+      scheduleAutoCloudSync('Etapa selecionada: ' + stepId);
+    }
+
+    /**
+     * RENDER: Arsenal de Ferramentas (Aba 2)
+     */
+    function renderTools() {
+      const categories = ['Todos', 'IA & Agentes', 'Automação & Backend', 'Web & Deploy'];
+      const filtersEl = document.getElementById('tool-filters');
+      const gridEl = document.getElementById('tools-grid');
+      if (!filtersEl || !gridEl) return;
+
+      filtersEl.innerHTML = categories.map(function (cat) {
+        const active = state.activeToolCategory === cat;
+        return (
+          '<button type="button" onclick="selectToolCategory(\'' + cat + '\')" ' +
+          'class="px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border ' +
+          (active
+            ? 'bg-terracotta text-white border-terracotta shadow-sm'
+            : 'bg-surface text-muted border-borderSoft hover:border-terracotta/50 hover:text-ink') + '">' +
+            cat +
+          '</button>'
+        );
+      }).join('');
+
+      const list = state.activeToolCategory === 'Todos'
+        ? TOOLS
+        : TOOLS.filter(function (t) { return t.category === state.activeToolCategory; });
+
+      gridEl.innerHTML = list.map(function (tool) {
+        return (
+          '<article class="bg-surface border border-borderSoft rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-5 shadow-sm hover:border-terracotta/40 transition-colors">' +
+            '<div class="space-y-3">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-paper border border-borderSoft text-muted">' + tool.category + '</span>' +
+                '<span class="focus-hide-decorative font-mono text-[11px] font-semibold text-terracotta">' + tool.badge + '</span>' +
+              '</div>' +
+              '<h3 class="font-serif text-xl font-bold text-ink">' + tool.name + '</h3>' +
+              '<p class="text-sm text-muted leading-relaxed">' + tool.role + '</p>' +
+              '<div class="bg-sageLight border border-sage/20 rounded-2xl p-3.5">' +
+                '<div class="font-mono text-[10px] uppercase tracking-wider text-sage font-semibold mb-1">Metáfora simples</div>' +
+                '<p class="text-xs text-ink leading-relaxed">' + tool.metaphor + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="space-y-2 pt-2 border-t border-borderSoft">' +
+              '<div class="font-mono text-[10px] uppercase tracking-wider text-muted font-semibold">Vídeos de Referência</div>' +
+              tool.videos.map(function (v) {
+                return (
+                  '<a href="' + v.url + '" target="_blank" rel="noopener noreferrer" ' +
+                  'class="flex items-center gap-2.5 p-2.5 rounded-xl border border-borderSoft bg-paper hover:border-terracotta/50 transition-colors group">' +
+                    '<span class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">' +
+                      '<svg class="w-3.5 h-3.5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
+                    '</span>' +
+                    '<div class="min-w-0 flex-1">' +
+                      '<div class="text-xs font-semibold text-ink group-hover:text-terracotta leading-snug">' + v.title + '</div>' +
+                      '<div class="text-[11px] text-muted truncate">' + v.channel + '</div>' +
+                    '</div>' +
+                  '</a>'
+                );
+              }).join('') +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function selectToolCategory(cat) {
+      state.activeToolCategory = cat;
+      saveLocalState();
+      renderTools();
+      scheduleAutoCloudSync('Categoria de ferramenta: ' + cat);
+    }
+
+    /**
+     * RENDER: Trilha de Estudos (Aba 3)
+     */
+
+    const TOPIC_LOOKUP = {};
+    MODULES.forEach(function (mod) {
+      mod.topics.forEach(function (t) {
+        TOPIC_LOOKUP[t.id] = {
+          id: t.id,
+          title: t.title,
+          tag: t.tag,
+          metaphor: t.metaphor,
+          practical: t.practical,
+          moduleTitle: mod.title
+        };
+      });
+    });
+
+    let activeVoiceTargetId = null;
+    let activeSpeechRecognition = null;
+
+    function buildDeepDiveFromDoubt(topicId, doubtText) {
+      const info = TOPIC_LOOKUP[topicId] || {
+        id: topicId,
+        title: 'Conteúdo da Entre Nós',
+        tag: 'Engenharia',
+        metaphor: '',
+        practical: '',
+        moduleTitle: 'Trilha de Estudos'
+      };
+      const cleanDoubt = String(doubtText || '').trim();
+      const lower = cleanDoubt.toLowerCase();
+
+      let focusAngle = 'Arquitetura, segurança e aplicação prática na Entre Nós';
+      let extraMetaphor = 'Pense nessa dúvida como olhar por trás do painel do carro: você não só vê o velocímetro, mas entende como o motor reage quando aperta o acelerador.';
+      let checklist = [
+        'Isolar o cenário da dúvida em um teste pequeno antes de alterar código em produção.',
+        'Verificar como o dado entra, como é validado e onde fica armazenado (respeitando LGPD e segurança).',
+        'Anotar o resultado no seu caderno para virar regra ou checklist da Entre Nós.'
+      ];
+
+      if (lower.indexOf('xss') !== -1 || lower.indexOf('segur') !== -1 || lower.indexOf('chave') !== -1 || lower.indexOf('token') !== -1 || lower.indexOf('pin') !== -1 || lower.indexOf('cors') !== -1 || lower.indexOf('lgpd') !== -1) {
+        focusAngle = 'Blindagem de segurança, validação de entrada e proteção de dados (OWASP & LGPD)';
+        extraMetaphor = 'É como colocar fechadura na porta e conferir o crachá antes de liberar acesso: nenhum dado ou comando externo passa sem conferência.';
+        checklist = [
+          'Nunca expor chaves secretas ou tokens privados no código que roda dentro do navegador.',
+          'Tratar textos vindos de usuários ou formulários como dados não confiáveis até validar.',
+          'Coletar apenas os dados necessários e deixar clara a finalidade para o cliente (LGPD).'
+        ];
+      } else if (lower.indexOf('apps script') !== -1 || lower.indexOf('planilha') !== -1 || lower.indexOf('sheet') !== -1 || lower.indexOf('n8n') !== -1 || lower.indexOf('webhook') !== -1) {
+        focusAngle = 'Integração entre front-end, webhooks/Apps Script e planilhas sem travamentos';
+        extraMetaphor = 'Imagine dois entregadores chegando ao mesmo tempo na mesma portaria: sem fila e sem confirmação de entrega, alguém perde o pacote.';
+        checklist = [
+          'Padronizar o formato enviado e o formato devolvido pela resposta (JSON limpo e previsível).',
+          'Prever o que acontece se houver redirecionamento, lentidão de rede ou duas gravações seguidas.',
+          'Testar o fluxo ponta a ponta olhando a planilha e o status da interface.'
+        ];
+      } else if (lower.indexOf('antigravity') !== -1 || lower.indexOf('agente') !== -1 || lower.indexOf('prompt') !== -1 || lower.indexOf('diff') !== -1 || lower.indexOf('ia') !== -1) {
+        focusAngle = 'Direção de agentes de IA, clareza de contexto e revisão linha por linha';
+        extraMetaphor = 'O agente corre rápido na pista, mas quem segura o volante e lê o mapa do trajeto é você.';
+        checklist = [
+          'Dar contexto objetivo: qual problema resolver, o que não pode quebrar e qual resultado esperado.',
+          'Revisar o diff antes de aceitar grandes mudanças de código.',
+          'Transformar acertos recorrentes em regras fixas do projeto.'
+        ];
+      }
+
+      return {
+        topicId: topicId,
+        topicTitle: info.title,
+        doubt: cleanDoubt,
+        focusAngle: focusAngle,
+        summary: 'Aprofundamento focado em "' + cleanDoubt + '" dentro de ' + info.title + ' (' + focusAngle + ').',
+        metaphor: extraMetaphor,
+        practicalContext: info.practical || 'Aplicar este raciocínio nos projetos de automação, web apps e pré-agendamentos da Entre Nós.',
+        checklist: checklist,
+        generatedAtSP: formatSaoPauloDateTime(new Date())
+      };
+    }
+
+    function toggleVoiceDictation(topicId) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Use o microfone do seu teclado ou anexe um áudio/PDF/DOCX.');
+        const input = document.getElementById('doubt-input-' + topicId);
+        if (input) input.focus();
+        return;
+      }
+
+      if (activeSpeechRecognition && activeVoiceTargetId === topicId) {
+        activeSpeechRecognition.stop();
+        return;
+      }
+
+      if (activeSpeechRecognition) {
+        try { activeSpeechRecognition.stop(); } catch (e) {}
+      }
+
+      const recognition = new SpeechRec();
+      recognition.lang = 'pt-BR';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      activeSpeechRecognition = recognition;
+      activeVoiceTargetId = topicId;
+
+      const btn = document.getElementById('voice-btn-' + topicId);
+      const label = document.getElementById('voice-label-' + topicId);
+      if (btn) btn.classList.add('ring-2', 'ring-terracotta');
+      if (label) label.textContent = 'Ouvindo...';
+
+      const textarea = document.getElementById('doubt-input-' + topicId);
+      const baseText = textarea ? textarea.value : (state.doubts[topicId] && state.doubts[topicId].text) || '';
+
+      recognition.onresult = function (event) {
+        let transcript = '';
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        if (textarea) {
+          const prefix = baseText && !/\s$/.test(baseText) ? baseText + ' ' : baseText;
+          textarea.value = (prefix + transcript).trim();
+        }
+      };
+
+      recognition.onerror = function () {
+        showToast('Dica: use o microfone do teclado ou anexe um arquivo de áudio/PDF/DOCX.');
+      };
+
+      recognition.onend = function () {
+        activeSpeechRecognition = null;
+        activeVoiceTargetId = null;
+        if (btn) btn.classList.remove('ring-2', 'ring-terracotta');
+        if (label) label.textContent = 'Falar dúvida';
+        if (textarea && textarea.value.trim()) {
+          saveDoubtAndGenerateDeepDive(topicId, true);
+        }
+      };
+
+      try {
+        recognition.start();
+        showToast('Pode falar sua dúvida em português...');
+      } catch (err) {
+        activeSpeechRecognition = null;
+        activeVoiceTargetId = null;
+        if (btn) btn.classList.remove('ring-2', 'ring-terracotta');
+        if (label) label.textContent = 'Falar dúvida';
+        showToast('Toque no microfone do seu teclado para ditar a dúvida.');
+      }
+    }
+
+    function handleDoubtAttachmentUpload(topicId, fileInput) {
+      if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+      const file = fileInput.files[0];
+      const fileName = file.name || 'arquivo';
+      const lowerName = fileName.toLowerCase();
+      let fileKind = 'Arquivo';
+      if (lowerName.endsWith('.pdf')) {
+        fileKind = 'PDF';
+      } else if (lowerName.endsWith('.docx') || lowerName.endsWith('.doc')) {
+        fileKind = 'DOCX';
+      } else if (file.type && file.type.indexOf('audio') !== -1) {
+        fileKind = 'Áudio';
+      }
+
+      const currentEntry = state.doubts[topicId] || { text: '', audioName: '', attachmentType: '', updatedAtSP: '' };
+      const existingText = currentEntry.text || '';
+      const attachmentNote = existingText
+        ? existingText
+        : fileKind + ' anexado ("' + fileName + '") para estudo e aprofundamento deste tópico.';
+
+      state.doubts[topicId] = {
+        text: attachmentNote,
+        audioName: fileName,
+        attachmentType: fileKind,
+        audioSizeKB: Math.max(1, Math.round(file.size / 1024)),
+        updatedAtSP: formatSaoPauloDateTime(new Date())
+      };
+      state.deepDives[topicId] = buildDeepDiveFromDoubt(topicId, attachmentNote + ' — material de apoio (' + fileKind + '): ' + fileName);
+      saveLocalState();
+      renderModules();
+      updateProgressUI();
+      scheduleAutoCloudSync('Enviou ' + fileKind + ' em ' + topicId + ' (' + fileName + ')');
+      showToast(fileKind + ' registrado e aprofundamento criado ✓');
+    }
+
+    function saveDoubtAndGenerateDeepDive(topicId, autoGenerated) {
+      const textarea = document.getElementById('doubt-input-' + topicId);
+      const rawDoubt = textarea ? textarea.value.trim() : ((state.doubts[topicId] && state.doubts[topicId].text) || '').trim();
+
+      if (!rawDoubt) {
+        showToast('Fale ou digite a dúvida antes de subir e aprofundar.');
+        if (textarea) textarea.focus();
+        return;
+      }
+
+      const prev = state.doubts[topicId] || {};
+      state.doubts[topicId] = {
+        text: rawDoubt,
+        audioName: prev.audioName || '',
+        attachmentType: prev.attachmentType || '',
+        audioSizeKB: prev.audioSizeKB || 0,
+        updatedAtSP: formatSaoPauloDateTime(new Date())
+      };
+      state.deepDives[topicId] = buildDeepDiveFromDoubt(topicId, rawDoubt);
+      saveLocalState();
+      renderModules();
+      updateProgressUI();
+      scheduleAutoCloudSync((autoGenerated ? 'Ditou dúvida e aprofundou ' : 'Subiu dúvida e aprofundou ') + topicId);
+      showToast('Dúvida salva e seção de aprofundamento criada ✓');
+    }
+
+    function clearTopicDeepDive(topicId) {
+      delete state.deepDives[topicId];
+      if (state.doubts[topicId]) {
+        state.doubts[topicId].text = '';
+        state.doubts[topicId].audioName = '';
+        state.doubts[topicId].attachmentType = '';
+        state.doubts[topicId].updatedAtSP = formatSaoPauloDateTime(new Date());
+      }
+      saveLocalState();
+      renderModules();
+      scheduleAutoCloudSync('Limpou dúvida/aprofundamento de ' + topicId);
+      showToast('Aprofundamento removido.');
+    }
+
+    const FIXATION_SCENARIOS = {
+      m1t1: {
+        label: 'Laboratório: MVP vs. Engenharia',
+        promptStarterGoal: 'Validar um pré-agendamento simples para um negócio local antes de construir um sistema completo',
+        promptStarterRule: 'Manter a tela leve no celular e não expor dados sensíveis',
+        question: 'Um cliente pede um sistema completo com painel, login e várias integrações antes mesmo de testar a ideia na rua. Qual é o passo mais inteligente?',
+        options: [
+          {
+            id: 'a',
+            text: 'Começar por um protótipo enxuto para validar o uso real e definir o que merece virar produto',
+            correct: true,
+            feedback: 'Acertou! Começar simples evita perder tempo construindo algo que ninguém usa e ajuda a focar a engenharia onde gera valor real.'
+          },
+          {
+            id: 'b',
+            text: 'Construir tudo complexo de uma vez antes de qualquer pessoa testar',
+            correct: false,
+            feedback: 'Quase lá! Em protótipos iniciais, montar tudo pesado logo de cara costuma atrasar o aprendizado e aumentar o retrabalho.'
+          }
+        ]
+      },
+      m1t2: {
+        label: 'Laboratório: Tradução Negócio ↔ Código',
+        promptStarterGoal: 'Transformar uma necessidade do dia a dia do cliente em passos claros e fáceis de manter',
+        promptStarterRule: 'Usar nomes claros, funções curtas e evitar gambiarras difíceis de ler',
+        question: 'Na hora de passar uma regra do negócio para o código, o que ajuda mais a equipe daqui a alguns meses?',
+        options: [
+          {
+            id: 'a',
+            text: 'Código legível, bem dividido e com regras claras do que cada parte faz',
+            correct: true,
+            feedback: 'Isso mesmo! Código limpo funciona como um bom manual: facilita manutenção, revisão e evolução sem dor de cabeça.'
+          },
+          {
+            id: 'b',
+            text: 'Jogar tudo em um bloco gigante difícil de ler para "terminar mais rápido"',
+            correct: false,
+            feedback: 'Pode até parecer rápido no começo, mas depois vira um emaranhado difícil de ajustar ou depurar.'
+          }
+        ]
+      },
+      m2t1: {
+        label: 'Laboratório: LLM, Prompt e Agente',
+        promptStarterGoal: 'Explicar para alguém que nunca mexeu com IA a diferença entre Prompt, LLM e Agente',
+        promptStarterRule: 'Usar exemplos simples do dia a dia e deixar claro o papel humano na revisão',
+        question: 'Qual frase descreve melhor a diferença entre um Prompt e um Agente de IA?',
+        options: [
+          {
+            id: 'a',
+            text: 'O Prompt é a instrução/pedido; o Agente usa ferramentas e executa passos com acompanhamento humano',
+            correct: true,
+            feedback: 'Perfeito! Você dá o direcionamento e as regras, o agente executa tarefas, e você confere o resultado.'
+          },
+          {
+            id: 'b',
+            text: 'São exatamente a mesma coisa e o Agente dispensa qualquer conferência',
+            correct: false,
+            feedback: 'Não é bem assim: o prompt é só a instrução inicial, e mesmo com agentes a conferência humana continua essencial.'
+          }
+        ]
+      }
+    };
+
+    function getFixationForTopic(topicId) {
+      if (FIXATION_SCENARIOS[topicId]) {
+        return FIXATION_SCENARIOS[topicId];
+      }
+      const info = TOPIC_LOOKUP[topicId] || { title: 'este tópico', practical: '' };
+      return {
+        label: 'Laboratório Prático: ' + (info.tag || 'Engenharia'),
+        promptStarterGoal: 'Aplicar "' + info.title + '" em um caso real da Entre Nós',
+        promptStarterRule: 'Revisar o resultado, proteger dados e manter o fluxo simples e seguro',
+        question: 'Ao aplicar este conteúdo em um projeto da Entre Nós, o que você deve conferir antes de considerar pronto?',
+        options: [
+          {
+            id: 'a',
+            text: 'Se funciona bem na prática, respeita segurança/LGPD e tem clareza para quem usa',
+            correct: true,
+            feedback: 'Mandou bem! Unir prática, clareza e segurança é o que transforma estudo em entrega confiável.'
+          },
+          {
+            id: 'b',
+            text: 'Apenas se "parece bonito" na tela, sem testar erros, dados ou segurança',
+            correct: false,
+            feedback: 'Aparência importa, mas testar falhas, dados e segurança é o que evita problemas no uso real.'
+          }
+        ]
+      };
+    }
+
+    function answerFixationOption(topicId, optionId) {
+      if (!state.fixation || typeof state.fixation !== 'object') {
+        state.fixation = {};
+      }
+      const prev = state.fixation[topicId] || {};
+      state.fixation[topicId] = {
+        selectedOption: optionId,
+        goal: prev.goal || '',
+        rule: prev.rule || '',
+        updatedAtSP: formatSaoPauloDateTime(new Date())
+      };
+      saveLocalState();
+      renderModules();
+      scheduleAutoCloudSync('Respondeu fixação em ' + topicId);
+    }
+
+    function applyFixationPromptToNote(topicId) {
+      const scenario = getFixationForTopic(topicId);
+      const goalEl = document.getElementById('fix-goal-' + topicId);
+      const ruleEl = document.getElementById('fix-rule-' + topicId);
+      const goalVal = goalEl ? goalEl.value.trim() : scenario.promptStarterGoal;
+      const ruleVal = ruleEl ? ruleEl.value.trim() : scenario.promptStarterRule;
+
+      const builtPrompt = 'Objetivo: ' + (goalVal || scenario.promptStarterGoal) +
+        ' | Regras: ' + (ruleVal || scenario.promptStarterRule) +
+        ' | Peça explicação passo a passo e liste riscos antes de alterar código.';
+
+      state.notes[topicId] = state.notes[topicId]
+        ? (state.notes[topicId] + '\n' + builtPrompt)
+        : builtPrompt;
+
+      if (!state.fixation || typeof state.fixation !== 'object') {
+        state.fixation = {};
+      }
+      const prev = state.fixation[topicId] || {};
+      state.fixation[topicId] = {
+        selectedOption: prev.selectedOption || '',
+        goal: goalVal,
+        rule: ruleVal,
+        updatedAtSP: formatSaoPauloDateTime(new Date())
+      };
+
+      saveLocalState();
+      renderModules();
+      scheduleAutoCloudSync('Salvou rascunho de prompt em ' + topicId);
+      showToast('Rascunho enviado para suas anotações ✓');
+    }
+
+    function renderModules() {
+      const container = document.getElementById('modules-container');
+      if (!container) return;
+
+      container.innerHTML = MODULES.map(function (mod) {
+        const modTotal = mod.topics.length;
+        const modDone = mod.topics.filter(function (t) {
+          return state.completedTopics.indexOf(t.id) !== -1;
+        }).length;
+        const modPct = Math.round((modDone / modTotal) * 100);
+
+        return (
+          '<div class="bg-surface border border-borderSoft rounded-3xl overflow-hidden shadow-sm">' +
+            '<div class="p-5 sm:p-6 border-b border-borderSoft bg-paper/60">' +
+              '<div class="flex flex-col md:flex-row md:items-center justify-between gap-3">' +
+                '<div>' +
+                  '<span class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">' + mod.number + '</span>' +
+                  '<h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5">' + mod.title + '</h3>' +
+                  '<p class="text-sm text-muted mt-1">' + mod.subtitle + '</p>' +
+                '</div>' +
+                '<div class="w-full md:w-52 shrink-0 space-y-1.5">' +
+                  '<div id="mod-text-' + mod.id + '" class="font-mono text-xs text-muted md:text-right">' + modDone + '/' + modTotal + ' concluídos (' + modPct + '%)</div>' +
+                  '<div class="w-full h-2 bg-borderSoft rounded-full overflow-hidden">' +
+                    '<div id="mod-bar-' + mod.id + '" class="h-full bg-sage rounded-full transition-all duration-300" style="width: ' + modPct + '%"></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="divide-y divide-borderSoft">' +
+              mod.topics.map(function (topic) {
+                const isDone = state.completedTopics.indexOf(topic.id) !== -1;
+                const isOpen = !!state.openTopics[topic.id];
+                const noteVal = state.notes[topic.id] || '';
+
+                return (
+                  '<div class="p-4 sm:p-6 transition-colors ' + (isDone ? 'bg-sageLight/50' : 'bg-surface') + '">' +
+                    '<div class="flex items-start gap-3">' +
+                      '<label class="p-1 -m-1 flex items-center cursor-pointer" title="Marcar tópico como concluído">' +
+                        '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleTopic(\'' + topic.id + '\')" class="w-5 h-5 rounded border-borderSoft accent-sage cursor-pointer" />' +
+                      '</label>' +
+
+                      '<div class="flex-1 min-w-0">' +
+                        '<button type="button" onclick="toggleTopicAccordion(\'' + topic.id + '\')" aria-expanded="' + (isOpen ? 'true' : 'false') + '" class="w-full text-left flex items-start justify-between gap-3 cursor-pointer group">' +
+                          '<div class="space-y-1.5">' +
+                            '<div class="font-semibold text-sm sm:text-base leading-snug ' + (isDone ? 'line-through text-muted' : 'text-ink group-hover:text-terracotta transition-colors') + '">' +
+                              topic.title +
+                            '</div>' +
+                            '<div class="flex flex-wrap items-center gap-1.5">' +
+                              '<span class="focus-hide-decorative font-mono text-[11px] px-2 py-0.5 rounded-md bg-paper border border-borderSoft text-muted">' + topic.tag + '</span>' +
+                              '<span class="inline-flex items-center gap-1 font-mono text-[11px] px-2 py-0.5 rounded-md bg-videoBg text-videoText">' +
+                                '<svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
+                                topic.videos.length + ' vídeos' +
+                              '</span>' +
+                            '</div>' +
+                          '</div>' +
+                          '<svg class="w-5 h-5 text-muted shrink-0 mt-0.5 transition-transform duration-200 ' + (isOpen ? 'rotate-180' : '') + '" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
+                            '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>' +
+                          '</svg>' +
+                        '</button>' +
+
+                        '<div class="' + (isOpen ? 'block' : 'hidden') + ' mt-4 space-y-4">' +
+                          '<div class="bg-sageLight border border-sage/25 rounded-2xl p-4 space-y-1">' +
+                            '<div class="font-mono text-[11px] uppercase tracking-wider text-sage font-semibold">Explicando de um jeito simples (Metáfora)</div>' +
+                            '<p class="text-sm text-ink leading-relaxed">' + topic.metaphor + '</p>' +
+                          '</div>' +
+
+                          '<div class="bg-amberSoft border border-terracotta/25 rounded-2xl p-4 space-y-1">' +
+                            '<div class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold">Na prática da Entre Nós</div>' +
+                            '<p class="text-sm text-ink leading-relaxed">' + topic.practical + '</p>' +
+                          '</div>' +
+
+                          '<div class="space-y-2">' +
+                            '<div class="font-mono text-[11px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">' +
+                              '<span class="w-2 h-2 rounded-full bg-red-600"></span>Vídeos de Referência no YouTube' +
+                            '</div>' +
+                            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+                              topic.videos.map(function (v) {
+                                return (
+                                  '<a href="' + v.url + '" target="_blank" rel="noopener noreferrer" ' +
+                                  'class="flex items-center gap-3 p-3 rounded-2xl border border-borderSoft bg-paper hover:border-terracotta/50 transition-colors group">' +
+                                    '<span class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">' +
+                                      '<svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
+                                    '</span>' +
+                                    '<div class="min-w-0 flex-1">' +
+                                      '<div class="text-xs sm:text-sm font-semibold text-ink group-hover:text-terracotta leading-snug">' + v.title + '</div>' +
+                                      '<div class="text-[11px] text-muted mt-0.5 flex items-center gap-1.5">' +
+                                        '<span class="truncate">' + v.channel + '</span>' +
+                                        '<span>•</span>' +
+                                        '<span class="font-mono shrink-0">' + v.duration + '</span>' +
+                                      '</div>' +
+                                    '</div>' +
+                                  '</a>'
+                                );
+                              }).join('') +
+                            '</div>' +
+                          '</div>' +
+
+                          '<div class="space-y-1.5">' +
+                            '<label for="note-' + topic.id + '" class="block font-mono text-[11px] uppercase tracking-wider text-muted font-semibold">Minhas Anotações (salvo automaticamente)</label>' +
+                            '<textarea id="note-' + topic.id + '" rows="2" placeholder="Anote dúvidas, insights ou comandos úteis..." oninput="updateTopicNote(\'' + topic.id + '\', this.value)" ' +
+                            'class="w-full rounded-xl border border-borderSoft bg-paper focus:bg-surface focus:border-terracotta focus:outline-none p-3 text-sm text-ink placeholder:text-muted/60">' +
+                              escapeHTML(noteVal) +
+                            '</textarea>' +
+                          '</div>' +
+                          (function () {
+                            const doubtObj = state.doubts[topic.id] || { text: '', audioName: '', updatedAtSP: '' };
+                            const deepObj = state.deepDives[topic.id] || null;
+                            const sc = getFixationForTopic(topic.id);
+                            const fixState = (state.fixation && state.fixation[topic.id]) || {};
+                            const chosenOpt = sc.options.find(function (o) { return o.id === fixState.selectedOption; }) || null;
+                            const curGoal = fixState.goal !== undefined ? fixState.goal : sc.promptStarterGoal;
+                            const curRule = fixState.rule !== undefined ? fixState.rule : sc.promptStarterRule;
+
+                            return (
+                              '<div class="bg-paper border border-borderSoft rounded-2xl p-4 space-y-3 mt-3">' +
+                                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                                  '<div class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold">Caderno de Estudos • Voz, Áudio, PDF ou DOCX</div>' +
+                                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                                    '<button id="voice-btn-' + topic.id + '" type="button" data-topic="' + topic.id + '" onclick="toggleVoiceDictation(this.dataset.topic)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface hover:bg-amberSoft border border-borderSoft text-xs font-semibold text-ink cursor-pointer">' +
+                                      '<span>🎙️</span><span id="voice-label-' + topic.id + '">Falar dúvida</span>' +
+                                    '</button>' +
+                                    '<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface hover:bg-amberSoft border border-borderSoft text-xs font-semibold text-ink cursor-pointer">' +
+                                      '<span>📎</span><span>Anexar Áudio / PDF / DOCX</span>' +
+                                      '<input type="file" accept="audio/*,.pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" class="hidden" data-topic="' + topic.id + '" onchange="handleDoubtAttachmentUpload(this.dataset.topic, this)" />' +
+                                    '</label>' +
+                                  '</div>' +
+                                '</div>' +
+                                '<p class="text-xs text-muted leading-relaxed">Use o microfone do seu teclado, clique em <strong>Falar dúvida</strong> ou anexe um arquivo de <strong>Áudio, PDF ou DOCX</strong> para registrar sua dúvida e gerar a parte de aprofundamento deste tema.</p>' +
+                                '<textarea id="doubt-input-' + topic.id + '" rows="2" placeholder="Fale no microfone do teclado ou digite sua dúvida sobre este conteúdo..." class="w-full rounded-xl border border-borderSoft bg-surface focus:border-terracotta focus:outline-none p-3 text-sm text-ink placeholder:text-muted/60">' + escapeHTML(doubtObj.text || '') + '</textarea>' +
+                                (doubtObj.audioName ? '<div class="font-mono text-[11px] text-sage bg-sageLight border border-sage/25 rounded-xl px-3 py-1.5">' + escapeHTML(doubtObj.attachmentType || 'Arquivo') + ' anexado: <strong>' + escapeHTML(doubtObj.audioName) + '</strong></div>' : '') +
+                                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                                  '<span class="font-mono text-[11px] text-muted">' + (doubtObj.updatedAtSP ? 'Registrado em ' + escapeHTML(doubtObj.updatedAtSP) : 'Pronto para gerar aprofundamento') + '</span>' +
+                                  '<button type="button" data-topic="' + topic.id + '" onclick="saveDoubtAndGenerateDeepDive(this.dataset.topic, false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold cursor-pointer shadow-sm">' +
+                                    '<span>Subir dúvida e criar aprofundamento</span>' +
+                                  '</button>' +
+                                '</div>' +
+                                (deepObj ? '<div class="bg-sageLight border border-sage/30 rounded-2xl p-4 space-y-2 mt-2"><div class="flex items-center justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-wider text-sage font-bold">Aprofundamento</span><button type="button" data-topic="' + topic.id + '" onclick="clearTopicDeepDive(this.dataset.topic)" class="font-mono text-[11px] text-muted hover:text-red-500 underline cursor-pointer">Limpar</button></div><p class="text-xs sm:text-sm font-semibold text-ink">' + escapeHTML(deepObj.summary) + '</p><p class="text-xs sm:text-sm text-ink">' + escapeHTML(deepObj.metaphor) + '</p></div>' : '') +
+                                '<div class="bg-amberSoft/60 border border-terracotta/25 rounded-2xl p-4 space-y-3 mt-3">' +
+                                  '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                                    '<div class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold">Fixação de Aprendizado • Prática &amp; Brincadeira Guiada</div>' +
+                                    '<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-surface border border-borderSoft text-muted">' + escapeHTML(sc.label) + '</span>' +
+                                  '</div>' +
+                                  '<p class="text-xs sm:text-sm font-medium text-ink leading-relaxed">' + escapeHTML(sc.question) + '</p>' +
+                                  '<div class="space-y-2">' +
+                                    sc.options.map(function (opt) {
+                                      const isSelected = fixState.selectedOption === opt.id;
+                                      return '<button type="button" data-topic="' + topic.id + '" data-opt="' + opt.id + '" onclick="answerFixationOption(this.dataset.topic, this.dataset.opt)" class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-colors cursor-pointer ' + (isSelected ? 'bg-surface border-terracotta text-ink font-semibold ring-1 ring-terracotta/30' : 'bg-paper border-borderSoft text-ink hover:border-terracotta/50') + '">' + escapeHTML(opt.text) + '</button>';
+                                    }).join('') +
+                                  '</div>' +
+                                  (chosenOpt ? '<div class="rounded-xl p-3 text-xs sm:text-sm leading-relaxed border ' + (chosenOpt.correct ? 'bg-sageLight border-sage/30 text-ink' : 'bg-surface border-borderSoft text-ink') + '">' + escapeHTML(chosenOpt.feedback) + '</div>' : '') +
+                                  '<div class="pt-2 border-t border-borderSoft/70 space-y-2">' +
+                                    '<div class="font-mono text-[11px] uppercase tracking-wider text-muted font-semibold">Brinque de Montar um Pedido para a IA</div>' +
+                                    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                                      '<input id="fix-goal-' + topic.id + '" type="text" value="' + escapeHTML(curGoal) + '" placeholder="O que você quer resolver?" class="rounded-xl border border-borderSoft bg-surface px-3 py-2 text-xs text-ink focus:border-terracotta focus:outline-none" />' +
+                                      '<input id="fix-rule-' + topic.id + '" type="text" value="' + escapeHTML(curRule) + '" placeholder="Qual cuidado ou regra não pode faltar?" class="rounded-xl border border-borderSoft bg-surface px-3 py-2 text-xs text-ink focus:border-terracotta focus:outline-none" />' +
+                                    '</div>' +
+                                    '<div class="flex justify-end">' +
+                                      '<button type="button" data-topic="' + topic.id + '" onclick="applyFixationPromptToNote(this.dataset.topic)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-heroBg hover:opacity-90 text-heroText text-xs font-semibold cursor-pointer"><span>Salvar pedido nas anotações</span></button>' +
+                                    '</div>' +
+                                  '</div>' +
+                                '</div>' +
+                              '</div>'
+                            );
+                          })() +
+
+                        '</div>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function toggleTopic(topicId) {
+      const idx = state.completedTopics.indexOf(topicId);
+      if (idx === -1) {
+        state.completedTopics.push(topicId);
+      } else {
+        state.completedTopics.splice(idx, 1);
+      }
+      saveLocalState();
+      renderModules();
+      updateProgressUI();
+      scheduleAutoCloudSync((idx === -1 ? 'Marcou tópico ' : 'Desmarcou tópico ') + topicId);
+    }
+
+    function toggleTopicAccordion(topicId) {
+      const willOpen = !state.openTopics[topicId];
+      // No modo Foco, abrir um tópico fecha automaticamente os demais (um item por vez)
+      if (state.viewMode === 'foco' && willOpen) {
+        state.openTopics = {};
+      }
+      state.openTopics[topicId] = willOpen;
+      saveLocalState();
+      renderModules();
+    }
+
+    function expandAllTopics() {
+      MODULES.forEach(function (mod) {
+        mod.topics.forEach(function (t) { state.openTopics[t.id] = true; });
+      });
+      saveLocalState();
+      renderModules();
+    }
+
+    function collapseAllTopics() {
+      state.openTopics = {};
+      saveLocalState();
+      renderModules();
+    }
+
+    function updateTopicNote(topicId, value) {
+      state.notes[topicId] = value;
+      clearTimeout(noteDebounceTimer);
+      noteDebounceTimer = setTimeout(function () {
+        saveLocalState();
+        scheduleAutoCloudSync('Atualizou anotação em ' + topicId);
+      }, 700);
+    }
+
+    /**
+     * RENDER: Laboratório de Missões Práticas (Aba 4)
+     */
+    function renderMissions() {
+      const container = document.getElementById('missions-container');
+      if (!container) return;
+
+      container.innerHTML = MISSIONS.map(function (mission) {
+        const doneCount = mission.tasks.filter(function (t) {
+          return state.completedMissions.indexOf(t.id) !== -1;
+        }).length;
+        const allDone = doneCount === mission.tasks.length;
+
+        return (
+          '<article class="bg-surface border ' + (allDone ? 'border-sage' : 'border-borderSoft') + ' rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-5 shadow-sm">' +
+            '<div class="space-y-4">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-mono text-xs uppercase tracking-wider font-bold ' + (allDone ? 'text-sage' : 'text-terracotta') + '">' + mission.number + '</span>' +
+                '<span class="font-mono text-xs px-2.5 py-1 rounded-full ' + (allDone ? 'bg-sageLight text-sage font-semibold' : 'bg-paper text-muted border border-borderSoft') + '">' +
+                  (allDone ? 'Concluída ✓' : doneCount + '/' + mission.tasks.length + ' tarefas') +
+                '</span>' +
+              '</div>' +
+
+              '<div>' +
+                '<h3 class="font-serif text-xl font-bold text-ink leading-snug">' + mission.title + '</h3>' +
+                '<p class="text-sm text-muted mt-2 leading-relaxed">' + mission.goal + '</p>' +
+              '</div>' +
+
+              '<div class="space-y-2">' +
+                mission.tasks.map(function (task) {
+                  const checked = state.completedMissions.indexOf(task.id) !== -1;
+                  return (
+                    '<label class="flex items-start gap-2.5 p-3 rounded-2xl border transition-colors cursor-pointer ' +
+                    (checked ? 'bg-sageLight/60 border-sage/30' : 'bg-paper border-borderSoft hover:border-terracotta/40') + '">' +
+                      '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleMissionTask(\'' + task.id + '\')" class="w-4 h-4 mt-0.5 rounded border-borderSoft accent-sage cursor-pointer shrink-0" />' +
+                      '<span class="text-xs sm:text-sm leading-snug ' + (checked ? 'line-through text-muted' : 'text-ink') + '">' + task.text + '</span>' +
+                    '</label>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="bg-paper border border-borderSoft rounded-2xl p-4 space-y-1">' +
+              '<div class="font-mono text-[11px] uppercase tracking-wider text-sage font-semibold">Critério de Pronto</div>' +
+              '<p class="text-xs text-muted leading-relaxed">' + mission.doneCriteria + '</p>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function toggleMissionTask(taskId) {
+      const idx = state.completedMissions.indexOf(taskId);
+      if (idx === -1) {
+        state.completedMissions.push(taskId);
+      } else {
+        state.completedMissions.splice(idx, 1);
+      }
+      saveLocalState();
+      renderMissions();
+      updateProgressUI();
+      scheduleAutoCloudSync((idx === -1 ? 'Marcou missão ' : 'Desmarcou missão ') + taskId);
+    }
+
+    /**
+     * Copia relatório formatado para WhatsApp com document.execCommand('copy')
+     */
+    function copyWhatsAppReport() {
+      const m = getProgressMetrics();
+      const lines = [
+        '*Entre Nós • Relatório de Engenharia (Matheus)*',
+        'Progresso Geral: *' + m.percent + '%*',
+        '• Trilha de Estudos: ' + m.doneTopics + '/' + m.totalTopics + ' tópicos',
+        '• Missões Práticas: ' + m.doneMissions + '/' + m.totalMissions + ' tarefas',
+        '',
+        '*Resumo por Módulo:*'
+      ];
+
+      MODULES.forEach(function (mod) {
+        const d = mod.topics.filter(function (t) { return state.completedTopics.indexOf(t.id) !== -1; }).length;
+        const icon = d === mod.topics.length ? '✅' : (d > 0 ? '🔄' : '⬜');
+        lines.push(icon + ' ' + mod.number + ' (' + mod.title + '): ' + d + '/' + mod.topics.length);
+      });
+
+      lines.push('', '*Missões Práticas:*');
+      MISSIONS.forEach(function (mis) {
+        const d = mis.tasks.filter(function (t) { return state.completedMissions.indexOf(t.id) !== -1; }).length;
+        const icon = d === mis.tasks.length ? '✅' : (d > 0 ? '🔄' : '⬜');
+        lines.push(icon + ' ' + mis.number + ' (' + mis.title + '): ' + d + '/' + mis.tasks.length);
+      });
+
+      const reportText = lines.join('\n');
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = reportText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (copied) {
+          showToast('Relatório copiado! Cole no WhatsApp da Sukha.');
+        } else {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+      } catch (err) {
+        showToast('Erro ao copiar relatório.');
+      }
+    }
+
+    /**
+     * =========================================================
+     * SINCRONIZAÇÃO NA NUVEM (GOOGLE APPS SCRIPT)
+     * =========================================================
+     */
+    function setSyncBadge(status, label) {
+      const dot = document.getElementById('sync-status-dot');
+      const text = document.getElementById('sync-status-text');
+      if (!dot || !text) return;
+
+      text.textContent = label;
+      if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-sage shrink-0';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-terracotta shrink-0';
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+      }
+    }
+
+    function updateLastSyncedUI(updatedAt) {
+      if (updatedAt) {
+        safeStorage.set(UPDATED_AT_KEY, updatedAt);
+      }
+      const savedTime = updatedAt || safeStorage.get(UPDATED_AT_KEY) || '';
+      const box = document.getElementById('sync-last-updated-box');
+      const text = document.getElementById('sync-last-updated-text');
+      if (box && text) {
+        if (savedTime) {
+          text.textContent = savedTime;
+          box.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+        }
+      }
+    }
+
+
+    let isPushingCloud = false;
+    let queuedCloudPush = false;
+
+    async function scheduleAutoCloudSync(activityDescription) {
+      if (activityDescription) {
+        state.lastActivity = activityDescription;
+        saveLocalState();
+      }
+      const pin = safeStorage.get(PIN_STORAGE_KEY);
+      if (!pin) {
+        setSyncBadge('disconnected', 'Local');
+        return;
+      }
+
+      if (isPushingCloud) {
+        queuedCloudPush = true;
+        return;
+      }
+
+      isPushingCloud = true;
+      setSyncBadge('syncing', 'Salvando...');
+      try {
+        const res = await pushCloudProgress(pin);
+        if (res && !res.ok) {
+          showToast('Aviso ao sincronizar: ' + (res.error || 'verifique o PIN'));
+        }
+      } finally {
+        isPushingCloud = false;
+        if (queuedCloudPush) {
+          queuedCloudPush = false;
+          scheduleAutoCloudSync();
+        }
+      }
+    }
+
+    function buildCloudDataPayload() {
+      const m = getProgressMetrics();
+      const savedUserLabel = (safeStorage.get(USER_LABEL_STORAGE_KEY) || '').trim();
+      return {
+        userLabel: savedUserLabel || 'Membro Entre Nós',
+        completedTopics: state.completedTopics,
+        completedMissions: state.completedMissions,
+        notes: state.notes,
+        doubts: state.doubts,
+        deepDives: state.deepDives,
+        fixation: state.fixation,
+        activeTab: state.activeTab,
+        activeWorkflowStep: state.activeWorkflowStep,
+        activeToolCategory: state.activeToolCategory,
+        lastActivity: state.lastActivity || 'Sincronização manual',
+        totalItems: m.totalItems,
+        percent: m.percent,
+        clientTimestampSP: formatSaoPauloDateTime(new Date())
+      };
+    }
+
+    async function pullCloudProgress(pin, isInitialLoad) {
+      if (!pin) return { ok: false, error: 'PIN vazio.' };
+      setSyncBadge('syncing', 'Salvando...');
+      try {
+        const response = await fetch(CLOUD_API_URL + '?pin=' + encodeURIComponent(pin), {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const result = await response.json();
+
+        if (!result || !result.ok) {
+          setSyncBadge('error', 'Erro Sync');
+          return { ok: false, error: (result && result.error) ? result.error : 'PIN inválido.' };
+        }
+
+        if (result.data && typeof result.data === 'object') {
+          state.completedTopics = Array.isArray(result.data.completedTopics) ? result.data.completedTopics : [];
+          state.completedMissions = Array.isArray(result.data.completedMissions) ? result.data.completedMissions : [];
+          state.notes = (result.data.notes && typeof result.data.notes === 'object') ? result.data.notes : {};
+          saveLocalState();
+          renderModules();
+          renderMissions();
+          updateProgressUI();
+          updateLastSyncedUI(result.updatedAt || '');
+          setSyncBadge('synced', 'Nuvem ✓');
+          return { ok: true, updatedAt: result.updatedAt || '' };
+        } else {
+          if (hasAnyLocalProgress()) {
+            return await pushCloudProgress(pin);
+          }
+          updateLastSyncedUI(result.updatedAt || '');
+          setSyncBadge('synced', 'Nuvem ✓');
+          return { ok: true, updatedAt: result.updatedAt || '' };
+        }
+      } catch (err) {
+        setSyncBadge('error', 'Erro Sync');
+        return { ok: false, error: isInitialLoad ? 'Sem conexão com a nuvem.' : 'Erro de conexão com o servidor.' };
+      }
+    }
+
+    async function pushCloudProgress(pinOverride) {
+      const pin = pinOverride || safeStorage.get(PIN_STORAGE_KEY);
+      if (!pin) return { ok: false, error: 'Não conectado.' };
+
+      setSyncBadge('syncing', 'Salvando...');
+      try {
+        const response = await fetch(CLOUD_API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            pin: pin,
+            data: buildCloudDataPayload()
+          })
+        });
+        const result = await response.json();
+
+        if (!result || !result.ok) {
+          setSyncBadge('error', 'Erro Sync');
+          return { ok: false, error: (result && result.error) ? result.error : 'Falha ao salvar.' };
+        }
+
+        updateLastSyncedUI(result.updatedAt || '');
+        setSyncBadge('synced', 'Nuvem ✓');
+        return { ok: true, updatedAt: result.updatedAt || '' };
+      } catch (err) {
+        setSyncBadge('error', 'Erro Sync');
+        return { ok: false, error: 'Erro de rede ao salvar na nuvem.' };
+      }
+    }
+
+    /**
+     * MODAIS: Conexão Nuvem & Reset
+     */
+    function openSyncModal() {
+      const modal = document.getElementById('sync-modal');
+      const input = document.getElementById('sync-pin-input');
+      const feedback = document.getElementById('sync-modal-feedback');
+      const connectedActions = document.getElementById('sync-connected-actions');
+      const savedPin = safeStorage.get(PIN_STORAGE_KEY) || '';
+
+      input.value = savedPin;
+      input.type = 'password';
+      document.getElementById('icon-eye-open').classList.remove('hidden');
+      document.getElementById('icon-eye-closed').classList.add('hidden');
+
+      feedback.className = 'text-xs hidden';
+      feedback.textContent = '';
+
+      if (savedPin) {
+        connectedActions.classList.remove('hidden');
+        updateLastSyncedUI();
+      } else {
+        connectedActions.classList.add('hidden');
+        document.getElementById('sync-last-updated-box').classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(function () { input.focus(); }, 60);
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById('sync-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleConnectCloud() {
+      const input = document.getElementById('sync-pin-input');
+      const feedback = document.getElementById('sync-modal-feedback');
+      const btn = document.getElementById('btn-sync-connect');
+      const pin = (input.value || '').trim();
+
+      if (!pin) {
+        feedback.textContent = 'Digite a Chave/PIN de acesso.';
+        feedback.className = 'text-xs text-red-500 font-medium block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Conectando...';
+      feedback.textContent = 'Validando PIN e sincronizando dados...';
+      feedback.className = 'text-xs text-muted block';
+
+      const res = await pullCloudProgress(pin, false);
+
+      btn.disabled = false;
+      btn.textContent = 'Conectar e Sincronizar';
+
+      if (res.ok) {
+        safeStorage.set(PIN_STORAGE_KEY, pin);
+        document.getElementById('sync-connected-actions').classList.remove('hidden');
+        feedback.textContent = 'Conectado com sucesso! Progresso sincronizado.';
+        feedback.className = 'text-xs text-sage font-semibold block';
+        showToast('Nuvem conectada e sincronizada ✓');
+      } else {
+        feedback.textContent = res.error || 'PIN inválido.';
+        feedback.className = 'text-xs text-red-500 font-medium block';
+      }
+    }
+
+    async function handleSyncNow() {
+      const pin = safeStorage.get(PIN_STORAGE_KEY);
+      const feedback = document.getElementById('sync-modal-feedback');
+      if (!pin) return;
+
+      feedback.textContent = 'Sincronizando agora...';
+      feedback.className = 'text-xs text-muted block';
+      const res = await pushCloudProgress(pin);
+      if (res.ok) {
+        feedback.textContent = 'Progresso atualizado na planilha ✓';
+        feedback.className = 'text-xs text-sage font-semibold block';
+        showToast('Sincronizado com a planilha ✓');
+      } else {
+        feedback.textContent = res.error || 'Erro ao sincronizar.';
+        feedback.className = 'text-xs text-red-500 font-medium block';
+      }
+    }
+
+    function handleDisconnectCloud() {
+      safeStorage.remove(PIN_STORAGE_KEY);
+      safeStorage.remove(UPDATED_AT_KEY);
+      setSyncBadge('disconnected', 'Local');
+      closeSyncModal();
+      showToast('Aparelho desconectado da nuvem.');
+    }
+
+    function togglePinVisibility() {
+      const input = document.getElementById('sync-pin-input');
+      const eyeOpen = document.getElementById('icon-eye-open');
+      const eyeClosed = document.getElementById('icon-eye-closed');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeOpen.classList.add('hidden');
+        eyeClosed.classList.remove('hidden');
+      } else {
+        input.type = 'password';
+        eyeOpen.classList.remove('hidden');
+        eyeClosed.classList.add('hidden');
+      }
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state.completedTopics = [];
+      state.completedMissions = [];
+      state.notes = {};
+      state.openTopics = { m1t1: true };
+      saveLocalState();
+      renderModules();
+      renderMissions();
+      updateProgressUI();
+      closeResetModal();
+      showToast('Progresso zerado com sucesso.');
+      pushCloudProgress();
+    }
+
+    /**
+     * INICIALIZAÇÃO IMEDIATA
+     */
+    function initApp() {
+      try {
+        loadLocalState();
+        applyThemeAndView();
+
+        // Controles de Visualização (Padrão / Foco) e Tema (Claro / Escuro)
+        document.getElementById('btn-view-padrao').addEventListener('click', function () { setViewMode('padrao'); });
+        document.getElementById('btn-view-foco').addEventListener('click', function () { setViewMode('foco'); });
+        document.getElementById('btn-theme-toggle').addEventListener('click', function () {
+          setTheme(state.theme === 'dark' ? 'light' : 'dark');
+        });
+
+        // Navegação por abas
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setActiveTab(btn.getAttribute('data-tab'), true);
+          });
+        });
+
+        // Botões principais
+        document.getElementById('brand-home-btn').addEventListener('click', function () { setActiveTab('visao-geral', true); });
+        document.getElementById('btn-cta-trilha').addEventListener('click', function () { setActiveTab('trilha', true); });
+        document.getElementById('btn-cta-cloud').addEventListener('click', openSyncModal);
+        document.getElementById('btn-copy-whatsapp').addEventListener('click', copyWhatsAppReport);
+        document.getElementById('btn-expand-all').addEventListener('click', expandAllTopics);
+        document.getElementById('btn-collapse-all').addEventListener('click', collapseAllTopics);
+
+        // Modal Nuvem
+        document.getElementById('sync-status-btn').addEventListener('click', openSyncModal);
+        document.getElementById('btn-sync-close-x').addEventListener('click', closeSyncModal);
+        document.getElementById('btn-sync-connect').addEventListener('click', handleConnectCloud);
+        document.getElementById('btn-sync-now').addEventListener('click', handleSyncNow);
+        document.getElementById('btn-sync-disconnect').addEventListener('click', handleDisconnectCloud);
+        document.getElementById('btn-toggle-pin-visibility').addEventListener('click', togglePinVisibility);
+        document.getElementById('sync-pin-input').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') handleConnectCloud();
+        });
+
+        // Modal Reset
+        document.getElementById('btn-reset-footer').addEventListener('click', openResetModal);
+        document.getElementById('btn-reset-cancel').addEventListener('click', closeResetModal);
+        document.getElementById('btn-reset-confirm').addEventListener('click', confirmReset);
+
+        // Fechar modais ao clicar fora ou pressionar ESC
+        document.getElementById('sync-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'sync-modal') closeSyncModal();
+        });
+        document.getElementById('reset-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'reset-modal') closeResetModal();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeSyncModal();
+            closeResetModal();
+          }
+        });
+
+        // Renderização inicial completa
+        setActiveTab(state.activeTab, false);
+        renderWorkflow();
+        renderTools();
+        renderModules();
+        renderMissions();
+        updateProgressUI();
+
+        // Sincronização automática em background se já houver PIN salvo
+        const savedPin = safeStorage.get(PIN_STORAGE_KEY);
+        if (savedPin) {
+          pullCloudProgress(savedPin, true);
+        } else {
+          setSyncBadge('disconnected', 'Local');
+        }
+      } catch (err) {
+        console.error('Erro ao inicializar a plataforma:', err);
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
